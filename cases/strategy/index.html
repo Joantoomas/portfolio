@@ -1,62 +1,57 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Defining a company-wide strategy — Joan Tomàs</title><meta name="description" content="Turning a company revenue objective into decisions a product team could make."><link rel="canonical" href="https://joantoomas.github.io/portfolio/cases/strategy/">
-<meta property="og:title" content="Defining a company-wide strategy — Joan Tomàs"><meta property="og:description" content="Turning a company revenue objective into decisions a product team could make."><meta property="og:url" content="https://joantoomas.github.io/portfolio/cases/strategy/">
-<link rel="stylesheet" href="../../assets/style.css"><script type="module" src="../../assets/client.mjs"></script></head>
+<title>Defining the Company Strategy — Joan Tomàs</title><meta name="description" content="Connecting business vision, financial objectives and cross-functional execution."><link rel="canonical" href="https://joantoomas.github.io/portfolio/cases/strategy/">
+<meta property="og:title" content="Defining the Company Strategy — Joan Tomàs"><meta property="og:description" content="Connecting business vision, financial objectives and cross-functional execution."><meta property="og:url" content="https://joantoomas.github.io/portfolio/cases/strategy/">
+<link rel="stylesheet" href="../../assets/style.css"><script type="module" src="../../assets/client.mjs"></script><style>
+.company-strategy{max-width:1060px;padding-bottom:24px}
+.company-strategy .truvi-intro{padding:36px 0 28px}
+.company-strategy .truvi-intro h1{font-size:clamp(34px,4.2vw,60px);line-height:1.08;max-width:100%;margin:16px 0 13px}
+.company-strategy .truvi-deck{font-size:17px;max-width:74ch;line-height:1.6}
+.cs-challenge,.cs-delivery{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:20px;align-items:start;padding:24px 0;border-top:1px solid var(--line)}
+.company-strategy h2{font-size:clamp(24px,3vw,34px);line-height:1.15}
+.cs-challenge p,.cs-delivery p{margin:0;color:var(--muted)}
+.cs-framework{margin:12px 0 32px;padding:clamp(18px,3vw,32px);border:1px solid #3a4659;background:#1c222d;border-radius:12px}
+.cs-framework-head{display:flex;align-items:end;justify-content:space-between;gap:12px 24px;margin-bottom:24px}
+.cs-framework-head .eyebrow,.cs-delivery .eyebrow{color:var(--accent);margin-bottom:8px}
+.cs-framework-head>p{font-size:13px;color:var(--muted);max-width:28ch}
+.cs-stages{list-style:none;padding:0;margin:0}
+.cs-stages li{display:grid;grid-template-columns:42px minmax(0,1fr);gap:14px;position:relative;padding-bottom:16px;align-items:stretch}
+.cs-stages li:last-child{padding-bottom:0}
+.cs-stages li:not(:last-child)::after{content:"";position:absolute;left:20px;top:44px;bottom:0;border-left:1px solid #607494}
+.cs-index{display:grid;place-items:center;align-self:start;position:relative;z-index:1;width:42px;height:42px;border:1px solid #52617d;border-radius:50%;background:#293549;color:var(--accent);font-size:13px;font-weight:650;font-variant-numeric:tabular-nums}
+.cs-stage{min-width:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:12px 22px;align-items:start;padding:16px 18px;background:#232c3a;border:1px solid #3a4659;border-radius:8px}
+.cs-stage h3{font-size:20px;line-height:1.2;margin-bottom:5px}
+.cs-stage p{margin:0;overflow-wrap:break-word}
+.cs-question{font-size:13px;color:var(--accent)}
+.cs-description{font-size:14px;color:#c2c7d0;line-height:1.55}
+.cs-delivery .cs-note{font-size:13px;margin-top:12px}
+@media(max-width:640px){.company-strategy .truvi-intro{padding:24px 0}.company-strategy .truvi-deck{font-size:16px}.cs-challenge,.cs-delivery{grid-template-columns:1fr;gap:10px;padding:20px 0}.cs-framework-head{display:block;margin-bottom:18px}.cs-framework-head>p{max-width:none;margin-top:8px}.cs-stages li{grid-template-columns:32px minmax(0,1fr);gap:9px;padding-bottom:12px}.cs-index{width:32px;height:32px;font-size:12px}.cs-stages li:not(:last-child)::after{left:15px;top:33px}.cs-stage{grid-template-columns:1fr;gap:8px;padding:12px}.cs-stage h3{font-size:18px}.cs-framework{padding:15px}}
+</style></head>
 <body><a class="skip" href="#main">Skip to content</a><header class="header"><nav class="wrap nav" aria-label="Main navigation"><a class="wordmark" href="../../">Joan Tomàs<span style="color:var(--accent)">.</span><small>Product portfolio</small></a><div class="navlinks"><a href="../../work/" >Work</a><a href="../../personal/" >Personal projects</a><a href="../../ai/" >AI</a><a href="../../about/" >About</a><a href="../../agents/" class="agent-link">For agents ↗</a></div></nav></header>
-<main id="main"><article class="wrap truvi-strategy">
+<main id="main"><article class="wrap truvi-strategy company-strategy">
     <header class="truvi-intro">
-      <div class="truvi-context"><a class="back" href="../../work/">← Back to work</a><p class="eyebrow">Truvi / FY2025–26 strategy proposal</p></div>
-      <h1>How should Truvi grow profitably?</h1>
-      <p class="truvi-deck">As Guest Product Manager, I led the company-wide strategy definition and proposed testing the financial assumptions before teams committed to roadmaps.</p>
+      <div class="truvi-context"><a class="back" href="../../work/">← Back to work</a><p class="eyebrow">Truvi / Company strategy / FY2025–26</p></div>
+      <h1>Defining the Company Strategy</h1>
+      <p class="truvi-deck">As Product Manager at Truvi, I led the development of a company-wide strategy connecting business vision, financial objectives and cross-functional execution.</p>
     </header>
-
-    <aside class="truvi-decision">
-      <h2>Which assumption can the team move?</h2>
-      <p>More billable bookings depended on acquisition, retention and operating capacity. More revenue per booking pointed to pricing. I proposed working through these assumptions with leadership, with payout rates in view so we could see how much of the growth Truvi would retain.</p>
-    </aside>
-
-    <section class="truvi-section" aria-labelledby="truvi-map">
-      <h2 id="truvi-map">From company goal to accountable teams</h2>
-      <div class="truvi-map">
-        <div class="truvi-map-root"><span class="eyebrow">Company goal</span><strong>Grow revenue retained after resolutions</strong></div>
-        <ul class="truvi-map-branches">
-          <li>
-            <h3>Sustainable revenue growth</h3><p>Expand core revenue</p>
-            <dl><div><dt>KPIs</dt><dd>Billable bookings<br>Operator revenue per booking</dd></div></dl>
-          </li><li>
-            <h3>Operational efficiency & risk</h3><p>Scale without matching manual overhead</p>
-            <dl><div><dt>KPIs</dt><dd>Support ticket volume<br>Resolution payout rate</dd></div></dl>
-          </li><li>
-            <h3>Customer success & trust</h3><p>Retain hosts and maintain trust</p>
-            <dl><div><dt>KPIs</dt><dd>Host retention<br>Customer satisfaction</dd></div></dl>
-          </li><li>
-            <h3>People & culture</h3><p>Sustain team capacity and engagement</p>
-            <dl><div><dt>KPIs</dt><dd>Employee engagement<br>Employee retention</dd></div></dl>
-          </li>
-        </ul>
-      </div>
-      <p class="truvi-caption">Each pillar had a proposed accountable owner and relied on cross-functional delivery. Retention and satisfaction gave Customer Success a clear remit when weighing requests for growth work.</p>
+    <section class="cs-challenge" aria-labelledby="cs-challenge-title">
+      <h2 id="cs-challenge-title">The challenge</h2>
+      <p>Truvi provides guest screening and protection services for short-term rental operators. To grow sustainably, the company needed to align its growth strategy, financial ambitions and teams around a shared direction and actionable objectives.</p>
     </section>
-
-    <section class="truvi-section" aria-labelledby="truvi-roadmap">
-      <h2 id="truvi-roadmap">One KPI across four quarters</h2>
-      <figure class="truvi-roadmap">
-        <div class="truvi-timeline-label"><span>Sustainable revenue growth</span><strong>API revenue</strong></div>
-        <ol>
-          <li><span>Q2 2025</span><strong>Launch an API sales playbook</strong></li><li><span>Q3 2025</span><strong>Expand self-serve onboarding</strong></li><li><span>Q4 2025</span><strong>Increase adoption through incentives</strong></li><li><span>Q1 2026</span><strong>Target enterprise API sales</strong></li>
-        </ol>
-        <figcaption>API expansion row reconstructed from the draft roadmap. Financial targets are omitted.</figcaption>
-      </figure>
-      <p class="truvi-note">I proposed linking initiatives to an expected change in a KPI, then weighing impact, effort and dependencies before assigning owners and quarters. Monthly reviews would bring actual KPI performance back into those decisions.</p>
+    <section class="cs-framework" aria-labelledby="cs-framework-title">
+      <div class="cs-framework-head"><div><p class="eyebrow">From vision to execution</p><h2 id="cs-framework-title">The strategic framework</h2></div><p>Six connected dimensions of the company strategy proposal.</p></div>
+      <ol class="cs-stages">
+        <li><span class="cs-index" aria-hidden="true">01</span><div class="cs-stage"><div><h3>Strategic Direction</h3><p class="cs-question">Define where and how to grow.</p></div><p class="cs-description">Mission, vision, ideal customer profile and growth strategy. Sales, customer success and partnerships in the near term; product-led growth as a longer-term direction.</p></div></li>
+        <li><span class="cs-index" aria-hidden="true">02</span><div class="cs-stage"><div><h3>Financial Objectives</h3><p class="cs-question">Establish a common definition of success.</p></div><p class="cs-description">Revenue retained after resolutions (RRPR): in-scope revenue less damage waiver and host resolution payouts. A planning metric, not net profit.</p></div></li>
+        <li><span class="cs-index" aria-hidden="true">03</span><div class="cs-stage"><div><h3>Actionable Levers</h3><p class="cs-question">Make the financial ambition actionable.</p></div><p class="cs-description">A target-setting model linking acquisition, churn, booking volume, pricing, product adoption and payout rates to financial outcomes.</p></div></li>
+        <li><span class="cs-index" aria-hidden="true">04</span><div class="cs-stage"><div><h3>Strategic Pillars & OKRs</h3><p class="cs-question">Translate the ambition into shared priorities.</p></div><p class="cs-description">Sustainable revenue growth; operational efficiency and risk; customer success and trust; people and culture. Proposed key results and accountable owners.</p></div></li>
+        <li><span class="cs-index" aria-hidden="true">05</span><div class="cs-stage"><div><h3>Strategy to Execution</h3><p class="cs-question">Connect objectives to the work of each team.</p></div><p class="cs-description">Cross-functional alignment, proposed workshops, initiative prioritisation and quarterly roadmaps based on expected impact.</p></div></li>
+        <li><span class="cs-index" aria-hidden="true">06</span><div class="cs-stage"><div><h3>Performance Tracking</h3><p class="cs-question">Close the loop between plans and performance.</p></div><p class="cs-description">A proposed reporting and review cadence using Power BI, monthly and quarterly targets, and KPI performance to inform future decisions.</p></div></li>
+      </ol>
     </section>
-
-    <section class="truvi-section truvi-evidence" id="evidence">
-      <h2>What I delivered</h2>
-      <div>
-        <p>A strategy proposal and a target-setting model. The FY2025–26 working document records the proposed levers, roadmap and review cadence. Evidence of adoption and business impact would require follow-up records.</p>
-        <a class="textlink" href="../../cases/prio/">See the guest-business prioritisation tool ↗</a>
-      </div>
+    <section class="cs-delivery" aria-labelledby="cs-delivery-title">
+      <div><p class="eyebrow">My contribution</p><h2 id="cs-delivery-title">What I delivered</h2></div>
+      <div><p>A comprehensive company strategy proposal connecting financial ambition with strategic priorities, measurable objectives and a framework for execution.</p><p class="cs-note">The case documents the strategy definition and proposed execution framework, not subsequent adoption or measured business impact. Internal financial figures are omitted.</p></div>
     </section>
   </article></main><div class="wrap"><footer class="footer"><span>Joan Tomàs Ambròs · Barcelona</span><a href="../../about/#contact">Contact</a><a href="#main">Back to top ↑</a></footer></div>
 </body></html>
