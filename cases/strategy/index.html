@@ -11,62 +11,6 @@
       <p class="truvi-deck">As Guest Product Manager, I led the company-wide strategy definition and proposed testing the financial assumptions before teams committed to roadmaps.</p>
     </header>
 
-    <figure class="truvi-exhibit" aria-labelledby="truvi-model-title">
-      <div class="truvi-exhibit-head">
-        <h2 id="truvi-model-title">What does growth leave behind?</h2>
-        <span class="truvi-example">Fictional scenario · GBP</span>
-      </div>
-      <form class="truvi-calculator">
-        <fieldset class="truvi-levers">
-          <legend>Change a planning assumption</legend>
-          <label>Billable bookings<input type="number" name="bookings" min="0" max="100000" step="1" value="100" required></label><label>Operator revenue per booking (£)<input type="number" name="operatorYield" min="0" max="1000" step="0.1" value="4" required></label><label>Waiver revenue per booking (£)<input type="number" name="waiverYield" min="0" max="1000" step="0.1" value="5" required></label><label>Waiver payout rate (%)<input type="number" name="waiverRate" min="0" max="100" step="1" value="60" required></label>
-        </fieldset>
-        <div class="truvi-model-key" aria-hidden="true"><span>Revenue and payouts</span><span>Contribution to retained revenue</span></div>
-        <div class="truvi-model-row" data-kind="income">
-          <div><strong>Operator invoices</strong><small>Bookings × operator revenue per booking</small></div>
-          <div class="truvi-track" aria-hidden="true"><span style="--start:0%;--width:33.333%"></span></div>
-          <span class="truvi-amount">£400</span>
-        </div><div class="truvi-model-row" data-kind="income">
-          <div><strong>API invoices</strong><small>Fixed at £200 in this scenario</small></div>
-          <div class="truvi-track" aria-hidden="true"><span style="--start:33.333%;--width:16.667%"></span></div>
-          <span class="truvi-amount">£200</span>
-        </div><div class="truvi-model-row" data-kind="income">
-          <div><strong>Guest revenue</strong><small>Waiver revenue + £100 other guest revenue</small></div>
-          <div class="truvi-track" aria-hidden="true"><span style="--start:50%;--width:50%"></span></div>
-          <span class="truvi-amount">£600</span>
-        </div><div class="truvi-model-row" data-kind="payout">
-          <div><strong>Damage waiver payouts</strong><small>Waiver revenue × payout rate</small></div>
-          <div class="truvi-track" aria-hidden="true"><span style="--start:75%;--width:25%"></span></div>
-          <span class="truvi-amount">£300</span>
-        </div><div class="truvi-model-row" data-kind="payout">
-          <div><strong>Host resolution payouts</strong><small>Fixed at £80 in this scenario</small></div>
-          <div class="truvi-track" aria-hidden="true"><span style="--start:68.333%;--width:6.667%"></span></div>
-          <span class="truvi-amount">£80</span>
-        </div>
-        <div class="truvi-model-row truvi-model-total">
-          <div><strong>Revenue retained after resolutions</strong><small>In-scope revenue − both payouts</small></div>
-          <div class="truvi-track" aria-hidden="true"><span id="truvi-net-bar" style="--start:0%;--width:68.333%"></span></div>
-          <output id="truvi-net" aria-label="Revenue retained after resolutions">£820</output>
-        </div>
-        <div class="truvi-calc-tools">
-          <p id="truvi-balance">£1,200 revenue − £380 payouts = £820 retained</p>
-          <button type="reset">Reset example</button>
-        </div>
-      </form>
-      <figcaption>Change bookings to move operator and waiver revenue together. Change the waiver payout rate to see how much of that revenue Truvi retains. The demo isolates those relationships with API revenue, other guest revenue and host resolution payouts held constant.</figcaption>
-    </figure>
-
-    <details class="truvi-targets">
-      <summary>Original FY26 planning figures</summary>
-      <table>
-        <caption>Approximate figures from the £4.6M retained-revenue planning scenario. The source rounds its revenue breakdown. The FY26 column contains targets.</caption>
-        <thead><tr><th scope="col">Metric</th><th scope="col">FY25 comparison</th><th scope="col">FY26 target</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">Total in-scope revenue</th><td>£5.7M</td><td>£8.4M</td></tr><tr><th scope="row">Operator invoices</th><td>£1.6M</td><td>£2.1M</td></tr><tr><th scope="row">API invoices</th><td>£0.4M</td><td>£1.0M</td></tr><tr><th scope="row">Guest revenue</th><td>£3.6M</td><td>£5.2M</td></tr><tr><th scope="row">Damage waiver payout rate</th><td>65%</td><td>60%</td></tr><tr><th scope="row">Host resolution payout rate</th><td>12%</td><td>10%</td></tr><tr><th scope="row">Revenue retained after resolutions</th><td>—</td><td>£4.6M</td></tr>
-        </tbody>
-      </table>
-    </details>
-
     <aside class="truvi-decision">
       <h2>Which assumption can the team move?</h2>
       <p>More billable bookings depended on acquisition, retention and operating capacity. More revenue per booking pointed to pricing. I proposed working through these assumptions with leadership, with payout rates in view so we could see how much of the growth Truvi would retain.</p>
@@ -100,9 +44,9 @@
       <figure class="truvi-roadmap">
         <div class="truvi-timeline-label"><span>Sustainable revenue growth</span><strong>API revenue</strong></div>
         <ol>
-          <li><span>Q2 2025</span><strong>Launch an API sales playbook</strong><span>Draft target · £100K → £196K</span><div class="truvi-track" aria-hidden="true"><span style="--start:0%;--width:64.90066225165563%"></span></div></li><li><span>Q3 2025</span><strong>Expand self-serve onboarding</strong><span>Draft target · £196K → £245K</span><div class="truvi-track" aria-hidden="true"><span style="--start:0%;--width:81.12582781456953%"></span></div></li><li><span>Q4 2025</span><strong>Increase adoption through incentives</strong><span>Draft target · £245K → £250K</span><div class="truvi-track" aria-hidden="true"><span style="--start:0%;--width:82.78145695364239%"></span></div></li><li><span>Q1 2026</span><strong>Target enterprise API sales</strong><span>Draft target · £250K → £302K</span><div class="truvi-track" aria-hidden="true"><span style="--start:0%;--width:100%"></span></div></li>
+          <li><span>Q2 2025</span><strong>Launch an API sales playbook</strong></li><li><span>Q3 2025</span><strong>Expand self-serve onboarding</strong></li><li><span>Q4 2025</span><strong>Increase adoption through incentives</strong></li><li><span>Q1 2026</span><strong>Target enterprise API sales</strong></li>
         </ol>
-        <figcaption>API expansion row reconstructed from the draft roadmap. Each bar shows that quarter’s API revenue target on the same scale.</figcaption>
+        <figcaption>API expansion row reconstructed from the draft roadmap. Financial targets are omitted.</figcaption>
       </figure>
       <p class="truvi-note">I proposed linking initiatives to an expected change in a KPI, then weighing impact, effort and dependencies before assigning owners and quarters. Monthly reviews would bring actual KPI performance back into those decisions.</p>
     </section>
@@ -114,6 +58,5 @@
         <a class="textlink" href="../../cases/prio/">See the guest-business prioritisation tool ↗</a>
       </div>
     </section>
-    <script type="module" src="../../assets/truvi-target.mjs"></script>
   </article></main><div class="wrap"><footer class="footer"><span>Joan Tomàs Ambròs · Barcelona</span><a href="../../about/#contact">Contact</a><a href="#main">Back to top ↑</a></footer></div>
 </body></html>
