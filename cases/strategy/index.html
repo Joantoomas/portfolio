@@ -14,42 +14,46 @@
     <figure class="truvi-exhibit" aria-labelledby="truvi-model-title">
       <div class="truvi-exhibit-head">
         <h2 id="truvi-model-title">What does growth leave behind?</h2>
-        <span class="truvi-example">Fictional inputs · Model units</span>
+        <span class="truvi-example">Fictional scenario · GBP</span>
       </div>
       <form class="truvi-calculator">
-        <div class="truvi-model-key" aria-hidden="true"><span>Business levers → Model inputs</span><span>Contribution to retained revenue</span></div>
+        <fieldset class="truvi-levers">
+          <legend>Change a planning assumption</legend>
+          <label>Billable bookings<input type="number" name="bookings" min="0" max="100000" step="1" value="100" required></label><label>Operator revenue per booking (£)<input type="number" name="operatorYield" min="0" max="1000" step="0.1" value="4" required></label><label>Waiver revenue per booking (£)<input type="number" name="waiverYield" min="0" max="1000" step="0.1" value="5" required></label><label>Waiver payout rate (%)<input type="number" name="waiverRate" min="0" max="100" step="1" value="60" required></label>
+        </fieldset>
+        <div class="truvi-model-key" aria-hidden="true"><span>Revenue and payouts</span><span>Contribution to retained revenue</span></div>
         <div class="truvi-model-row" data-kind="income">
-          <label for="truvi-amount-0"><span>Operator invoices</span><small>Billable bookings · Revenue per booking</small></label>
-          <div class="truvi-track" aria-hidden="true"><span style="--start:0%;--width:42%"></span></div>
-          <input id="truvi-amount-0" type="number" min="0" max="9999" step="1" value="42" required>
+          <div><strong>Operator invoices</strong><small>Bookings × operator revenue per booking</small></div>
+          <div class="truvi-track" aria-hidden="true"><span style="--start:0%;--width:33.333%"></span></div>
+          <span class="truvi-amount">£400</span>
         </div><div class="truvi-model-row" data-kind="income">
-          <label for="truvi-amount-1"><span>API invoices</span><small>API adoption · Billed revenue</small></label>
-          <div class="truvi-track" aria-hidden="true"><span style="--start:42%;--width:19%"></span></div>
-          <input id="truvi-amount-1" type="number" min="0" max="9999" step="1" value="19" required>
+          <div><strong>API invoices</strong><small>Fixed at £200 in this scenario</small></div>
+          <div class="truvi-track" aria-hidden="true"><span style="--start:33.333%;--width:16.667%"></span></div>
+          <span class="truvi-amount">£200</span>
         </div><div class="truvi-model-row" data-kind="income">
-          <label for="truvi-amount-2"><span>Guest purchases</span><small>Conversion · Waiver and deposit mix</small></label>
-          <div class="truvi-track" aria-hidden="true"><span style="--start:61%;--width:39%"></span></div>
-          <input id="truvi-amount-2" type="number" min="0" max="9999" step="1" value="39" required>
+          <div><strong>Guest revenue</strong><small>Waiver revenue + £100 other guest revenue</small></div>
+          <div class="truvi-track" aria-hidden="true"><span style="--start:50%;--width:50%"></span></div>
+          <span class="truvi-amount">£600</span>
         </div><div class="truvi-model-row" data-kind="payout">
-          <label for="truvi-amount-3"><span>Damage waiver payouts</span><small>Waiver payout rate</small></label>
-          <div class="truvi-track" aria-hidden="true"><span style="--start:76%;--width:24%"></span></div>
-          <input id="truvi-amount-3" type="number" min="0" max="9999" step="1" value="24" required>
+          <div><strong>Damage waiver payouts</strong><small>Waiver revenue × payout rate</small></div>
+          <div class="truvi-track" aria-hidden="true"><span style="--start:75%;--width:25%"></span></div>
+          <span class="truvi-amount">£300</span>
         </div><div class="truvi-model-row" data-kind="payout">
-          <label for="truvi-amount-4"><span>Host resolution payouts</span><small>Host resolution payout rate</small></label>
-          <div class="truvi-track" aria-hidden="true"><span style="--start:65%;--width:11%"></span></div>
-          <input id="truvi-amount-4" type="number" min="0" max="9999" step="1" value="11" required>
+          <div><strong>Host resolution payouts</strong><small>Fixed at £80 in this scenario</small></div>
+          <div class="truvi-track" aria-hidden="true"><span style="--start:68.333%;--width:6.667%"></span></div>
+          <span class="truvi-amount">£80</span>
         </div>
         <div class="truvi-model-row truvi-model-total">
           <div><strong>Revenue retained after resolutions</strong><small>In-scope revenue − both payouts</small></div>
-          <div class="truvi-track" aria-hidden="true"><span id="truvi-net-bar" style="--start:0%;--width:65%"></span></div>
-          <output id="truvi-net" aria-label="Revenue retained after resolutions">65</output>
+          <div class="truvi-track" aria-hidden="true"><span id="truvi-net-bar" style="--start:0%;--width:68.333%"></span></div>
+          <output id="truvi-net" aria-label="Revenue retained after resolutions">£820</output>
         </div>
         <div class="truvi-calc-tools">
-          <p id="truvi-balance">100 revenue − 35 payouts = 65 retained</p>
+          <p id="truvi-balance">£1,200 revenue − £380 payouts = £820 retained</p>
           <button type="reset">Reset example</button>
         </div>
       </form>
-      <figcaption>Reconstruction of the documented retained-revenue equation. Change the amounts to see the effect on retained revenue. The drivers at left trace the planning inputs. This demo edits the subtotals directly.</figcaption>
+      <figcaption>Change bookings to move operator and waiver revenue together. Change the waiver payout rate to see how much of that revenue Truvi retains. The demo isolates those relationships with API revenue, other guest revenue and host resolution payouts held constant.</figcaption>
     </figure>
 
     <details class="truvi-targets">
@@ -75,20 +79,20 @@
         <ul class="truvi-map-branches">
           <li>
             <h3>Sustainable revenue growth</h3><p>Expand core revenue</p>
-            <dl><div><dt>KPIs</dt><dd>Billable bookings<br>Operator revenue per booking</dd></div><div><dt>Accountability</dt><dd>Pillar owner, with cross-functional delivery</dd></div></dl>
+            <dl><div><dt>KPIs</dt><dd>Billable bookings<br>Operator revenue per booking</dd></div></dl>
           </li><li>
             <h3>Operational efficiency & risk</h3><p>Scale without matching manual overhead</p>
-            <dl><div><dt>KPIs</dt><dd>Support ticket volume<br>Resolution payout rate</dd></div><div><dt>Accountability</dt><dd>Pillar owner, with cross-functional delivery</dd></div></dl>
+            <dl><div><dt>KPIs</dt><dd>Support ticket volume<br>Resolution payout rate</dd></div></dl>
           </li><li>
             <h3>Customer success & trust</h3><p>Retain hosts and maintain trust</p>
-            <dl><div><dt>KPIs</dt><dd>Host retention<br>Customer satisfaction</dd></div><div><dt>Accountability</dt><dd>Pillar owner, with cross-functional delivery</dd></div></dl>
+            <dl><div><dt>KPIs</dt><dd>Host retention<br>Customer satisfaction</dd></div></dl>
           </li><li>
             <h3>People & culture</h3><p>Sustain team capacity and engagement</p>
-            <dl><div><dt>KPIs</dt><dd>Employee engagement<br>Employee retention</dd></div><div><dt>Accountability</dt><dd>Pillar owner, with cross-functional delivery</dd></div></dl>
+            <dl><div><dt>KPIs</dt><dd>Employee engagement<br>Employee retention</dd></div></dl>
           </li>
         </ul>
       </div>
-      <p class="truvi-caption">Reconstructed from the proposed pillars and measures. Retention and satisfaction gave Customer Success a clear remit when weighing requests for growth work.</p>
+      <p class="truvi-caption">Each pillar had a proposed accountable owner and relied on cross-functional delivery. Retention and satisfaction gave Customer Success a clear remit when weighing requests for growth work.</p>
     </section>
 
     <section class="truvi-section" aria-labelledby="truvi-roadmap">
@@ -96,9 +100,9 @@
       <figure class="truvi-roadmap">
         <div class="truvi-timeline-label"><span>Sustainable revenue growth</span><strong>API revenue</strong></div>
         <ol>
-          <li><span>Q2 2025</span><strong>Launch an API sales playbook</strong><span>Draft target · £100K → £196K</span></li><li><span>Q3 2025</span><strong>Expand self-serve onboarding</strong><span>Draft target · £196K → £245K</span></li><li><span>Q4 2025</span><strong>Increase adoption through incentives</strong><span>Draft target · £245K → £250K</span></li><li><span>Q1 2026</span><strong>Target enterprise API sales</strong><span>Draft target · £250K → £302K</span></li>
+          <li><span>Q2 2025</span><strong>Launch an API sales playbook</strong><span>Draft target · £100K → £196K</span><div class="truvi-track" aria-hidden="true"><span style="--start:0%;--width:64.90066225165563%"></span></div></li><li><span>Q3 2025</span><strong>Expand self-serve onboarding</strong><span>Draft target · £196K → £245K</span><div class="truvi-track" aria-hidden="true"><span style="--start:0%;--width:81.12582781456953%"></span></div></li><li><span>Q4 2025</span><strong>Increase adoption through incentives</strong><span>Draft target · £245K → £250K</span><div class="truvi-track" aria-hidden="true"><span style="--start:0%;--width:82.78145695364239%"></span></div></li><li><span>Q1 2026</span><strong>Target enterprise API sales</strong><span>Draft target · £250K → £302K</span><div class="truvi-track" aria-hidden="true"><span style="--start:0%;--width:100%"></span></div></li>
         </ol>
-        <figcaption>API expansion row reconstructed from the draft roadmap. The amounts are planning targets for each quarter.</figcaption>
+        <figcaption>API expansion row reconstructed from the draft roadmap. Each bar shows that quarter’s API revenue target on the same scale.</figcaption>
       </figure>
       <p class="truvi-note">I proposed linking initiatives to an expected change in a KPI, then weighing impact, effort and dependencies before assigning owners and quarters. Monthly reviews would bring actual KPI performance back into those decisions.</p>
     </section>

@@ -1519,3 +1519,33 @@ input:focus-visible {
 .truvi-targets th, .truvi-targets td {text-align: left; padding: 6px; border-bottom: 1px solid var(--line)}
 .truvi-targets thead th:first-child {width: 48%}
 .truvi-targets tbody th {font-weight: 550}
+.truvi-levers {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border: 0;
+  border-top: 1px solid var(--model-rule);
+  padding: 8px 0 0;
+  margin: 14px 0 0;
+  gap: 8px 16px;
+  min-width: 0;
+}
+.truvi-levers legend {padding-right: 10px; color: var(--accent)}
+.truvi-levers label {font-size: 13px; font-weight: 550}
+.truvi-levers input {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--model-rule);
+  border-radius: 4px;
+  padding: 4px 8px;
+}
+.truvi-model-key, .truvi-model-row {grid-template-columns: minmax(0, 1.15fr) minmax(0, 2fr) minmax(75px, auto)}
+.truvi-amount {text-align: right; font-variant-numeric: tabular-nums}
+@media (max-width: 640px) {
+  .truvi-levers, .truvi-model-key, .truvi-model-row {grid-template-columns: minmax(0, 1fr) minmax(0, 1fr)}
+  .truvi-model-key, .truvi-model-row {grid-template-columns: minmax(0, 1fr) auto}
+  .truvi-model-row .truvi-amount {grid-row: 1; grid-column: 2}
+}
+.truvi-roadmap .truvi-track {margin-top: 6px; height: 6px}
