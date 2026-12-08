@@ -1367,74 +1367,155 @@ input:focus-visible {
 }
 
 .truvi-strategy {
-  --strategy-surface: #202633;
-  --strategy-line: #414c60;
-  padding-bottom: 90px;
+  --model-bg: #1c222d;
+  --model-rule: #3a4659;
+  --model-income: #8daddd;
+  --model-payout: #dda985;
+  --model-retained: #a7cfbe;
+  padding-bottom: 70px;
 }
-.truvi-intro {padding: 48px 0 42px}
-.truvi-intro .back {display: inline-block; margin-bottom: 30px}
-.truvi-intro .eyebrow, .truvi-equation .eyebrow {color: var(--accent)}
-.truvi-intro h1 {
-  margin: 15px 0 22px;
-  max-width: 13ch;
-  font-size: clamp(47px, 8vw, 108px);
-  line-height: .96;
-}
-.truvi-deck {max-width: 62ch; font-size: clamp(17px, 2vw, 22px); color: var(--muted)}
-.truvi-meta {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 18px;
-  margin: 35px 0 0;
-  padding-top: 18px;
-  border-top: 1px solid var(--line);
-}
-.truvi-meta dt {font-size: 13px; color: var(--muted)}
-.truvi-meta dd {margin: 3px 0 0}
+.truvi-intro {padding: 25px 0 23px}
+.truvi-context {display: flex; flex-wrap: wrap; align-items: baseline; gap: 5px 20px}
+.truvi-context .back, .truvi-context p {margin: 0}
+.truvi-context p {color: var(--accent)}
+.truvi-intro h1 {font-size: clamp(32px, 4vw, 58px); margin: 11px 0 7px}
+.truvi-deck {max-width: 80ch; color: var(--muted); margin: 0}
 .truvi-exhibit {
   margin: 0;
-  padding: clamp(22px, 4vw, 55px);
-  border: 1px solid var(--strategy-line);
+  padding: clamp(15px, 3vw, 35px);
+  border: 1px solid var(--model-rule);
   border-radius: 12px;
-  background: var(--strategy-surface);
+  background: var(--model-bg);
 }
-.truvi-exhibit h2, .truvi-section h2 {max-width: 21ch; font-size: clamp(32px, 4.3vw, 58px); margin: 0 0 22px}
-.truvi-model {
+.truvi-exhibit-head {display: flex; align-items: baseline; justify-content: space-between; gap: 8px 20px; flex-wrap: wrap}
+.truvi-exhibit h2, .truvi-section h2, .truvi-decision h2 {font-size: clamp(24px, 3vw, 39px); margin: 0}
+.truvi-example {font-size: 13px; color: var(--model-payout)}
+.truvi-model-key, .truvi-model-row {
   display: grid;
-  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-  gap: 20px 34px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) 68px;
+  gap: 12px;
+  align-items: center;
 }
-.truvi-model h3 {margin: 0 0 12px; color: var(--accent)}
-.truvi-model dl {margin: 0}
-.truvi-model dl div {border-top: 1px solid var(--strategy-line); padding: 8px 0}
-.truvi-model dt {font-weight: 600}
-.truvi-model dd {margin: 1px 0 0; color: var(--muted)}
-.truvi-model-output {
-  grid-column: 1 / -1;
-  padding: 14px 0 0;
-  border-top: 2px solid var(--accent);
+.truvi-model-key {margin-top: 21px; padding-bottom: 6px; color: var(--muted); font-size: 12px}
+.truvi-model-row {padding: 6px 0; border-top: 1px solid var(--model-rule)}
+.truvi-model-row label, .truvi-model-row strong {font-weight: 600; line-height: 1.25}
+.truvi-model-row small {display: block; font-size: 12px; color: var(--muted); font-weight: 400; margin-top: 2px}
+.truvi-track {
+  position: relative;
+  height: 13px;
+  background: repeating-linear-gradient(to right, #abb9d11c 0 1px, transparent 1px 25%);
+  border-right: 1px solid #abb9d11c;
 }
-.truvi-model-output strong {display: block; font-size: clamp(20px, 2.4vw, 33px); font-weight: 550}
-.truvi-exhibit figcaption, .truvi-roadmap figcaption {color: var(--muted); font-size: 13px; margin-top: 22px}
-.truvi-section {padding: 58px 0 0; margin-top: 58px; border-top: 1px solid var(--line)}
-.truvi-split {display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(18px, 6vw, 90px)}
-.truvi-section p {font-size: 17px; margin: 0 0 14px}
-.truvi-reading {max-width: 68ch}
-.truvi-pillars {display: grid; grid-template-columns: 1fr 1fr; gap: 0 28px; margin-top: 25px}
-.truvi-pillars section {border-top: 1px solid var(--strategy-line); padding: 18px 0}
-.truvi-pillars h3 {margin-bottom: 8px}
-.truvi-pillars .truvi-signals {color: var(--accent); font-size: 14px}
-.truvi-roadmap {margin: 26px 0; padding: 18px clamp(16px, 4vw, 36px); border-left: 2px solid var(--accent); background: var(--surface)}
-.truvi-roadmap figcaption {margin: 0}
-.truvi-roadmap dl {margin: 14px 0 0}
-.truvi-roadmap dl div {display: grid; grid-template-columns: 1fr 2fr; gap: 8px 18px; padding: 13px 0; border-top: 1px solid var(--line)}
-.truvi-roadmap dd {margin: 0}
-.truvi-section .truvi-source {display: block; color: var(--muted); font-size: 14px}
+.truvi-track span {
+  position: absolute;
+  left: var(--start);
+  width: var(--width);
+  height: 100%;
+  border-radius: 2px;
+  background: var(--model-income);
+}
+.truvi-model-row[data-kind="payout"] .truvi-track span {
+  background: repeating-linear-gradient(135deg, var(--model-payout) 0 3px, #a17256 3px 6px);
+}
+.truvi-model-row input {
+  min-width: 0;
+  width: 100%;
+  padding: 3px 6px;
+  border: 1px solid var(--model-rule);
+  border-radius: 4px;
+  background: var(--bg);
+  color: var(--text);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.truvi-model-total {margin-top: 4px; padding-top: 10px; border-top-color: var(--model-retained)}
+.truvi-model-total output {justify-self: end; color: var(--model-retained); font-size: 24px; font-variant-numeric: tabular-nums}
+.truvi-model-total .truvi-track span {background: var(--model-retained)}
+.truvi-calculator.invalid-model .truvi-track span {visibility: hidden}
+.truvi-calc-tools {display: flex; flex-wrap: wrap; gap: 5px 16px; justify-content: space-between; align-items: baseline}
+.truvi-calc-tools p {margin: 3px 0; font-size: 13px; color: var(--model-retained)}
+.truvi-calc-tools button {border: 0; background: transparent; padding: 3px 0; color: var(--accent); text-decoration: underline; cursor: pointer}
+.truvi-exhibit figcaption, .truvi-caption, .truvi-roadmap figcaption {color: var(--muted); font-size: 13px; margin: 10px 0 0}
+.truvi-decision {
+  display: grid;
+  grid-template-columns: 1fr 1.35fr;
+  gap: 24px;
+  padding: 17px 0 17px 20px;
+  border-left: 2px solid var(--accent);
+  margin: 27px 0 0;
+}
+.truvi-decision h2 {max-width: 20ch}
+.truvi-decision p, .truvi-evidence p {margin: 0; color: var(--muted)}
+.truvi-section {padding-top: 23px; margin-top: 42px; border-top: 1px solid var(--line)}
+.truvi-map {margin-top: 20px}
+.truvi-map-root {
+  width: fit-content;
+  margin: auto;
+  padding: 9px 18px;
+  border: 1px solid var(--model-rule);
+  border-radius: 20px;
+  background: var(--model-bg);
+  text-align: center;
+}
+.truvi-map-root .eyebrow {color: var(--accent); display: block}
+.truvi-map-branches {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  list-style: none;
+  padding: 26px 0 0;
+  margin: 0;
+}
+.truvi-map-branches::before, .truvi-map-branches::after, .truvi-map-branches li::before {
+  content: "";
+  position: absolute;
+  background: var(--model-rule);
+}
+.truvi-map-branches::before {top: 12px; left: 12%; right: 12%; height: 1px}
+.truvi-map-branches::after {top: 0; left: 50%; width: 1px; height: 12px}
+.truvi-map-branches li {position: relative; border-top: 2px solid var(--accent); padding-top: 8px}
+.truvi-map-branches li::before {top: -16px; left: 50%; width: 1px; height: 14px}
+.truvi-map-branches h3 {font-size: 20px; margin: 0 0 4px}
+.truvi-map-branches p {margin: 0 0 9px; color: var(--muted)}
+.truvi-map-branches dl {margin: 0}
+.truvi-map-branches dt {color: var(--accent); font-size: 12px}
+.truvi-map-branches dd {margin: 0 0 8px; line-height: 1.35}
+.truvi-roadmap {margin: 15px 0 0; padding: 16px 0}
+.truvi-timeline-label {display: flex; gap: 6px 16px; flex-wrap: wrap; align-items: baseline}
+.truvi-timeline-label span {color: var(--muted)}
+.truvi-timeline-label strong {color: var(--accent)}
+.truvi-roadmap ol {
+  margin: 15px 0 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  padding: 0;
+}
+.truvi-roadmap li {position: relative; border-top: 1px solid var(--model-rule); padding: 12px 12px 0 0}
+.truvi-roadmap li::before {content: ""; position: absolute; top: -4px; left: 0; width: 7px; height: 7px; border-radius: 50%; background: var(--accent)}
+.truvi-roadmap li span {display: block; color: var(--accent); font-size: 13px}
+.truvi-roadmap li strong {font-weight: 550}
+.truvi-note {color: var(--muted); max-width: 76ch; margin: 0}
+.truvi-evidence {display: grid; grid-template-columns: 1fr 1.35fr; gap: 16px}
+.truvi-evidence a {display: inline-block; margin-top: 10px; white-space: normal}
 @media (max-width: 640px) {
-  .truvi-intro {padding-top: 28px}
-  .truvi-intro h1 br {display: none}
-  .truvi-meta, .truvi-split, .truvi-pillars, .truvi-model {grid-template-columns: 1fr}
-  .truvi-section {padding-top: 30px; margin-top: 38px}
-  .truvi-split {gap: 0}
+  .truvi-intro {padding-top: 16px}
+  .truvi-model-key, .truvi-model-row {grid-template-columns: minmax(0, 1fr) 60px; gap: 2px 8px}
+  .truvi-model-key span:last-child {display: none}
+  .truvi-model-row .truvi-track {grid-row: 2; grid-column: 1 / -1; height: 6px}
+  .truvi-model-row input, .truvi-model-row output {grid-row: 1; grid-column: 2}
+  .truvi-decision, .truvi-evidence {grid-template-columns: 1fr; gap: 8px}
+  .truvi-map-root {margin-left: 0; text-align: left}
+  .truvi-map-branches, .truvi-roadmap ol {grid-template-columns: 1fr; gap: 0; padding: 0 0 0 15px; border-left: 1px solid var(--model-rule); margin-left: 12px}
+  .truvi-map-branches li, .truvi-roadmap li {padding: 9px 0 8px; border: 0}
+  .truvi-map-branches li::before, .truvi-roadmap li::before {top: 18px; left: -16px; height: 1px; width: 12px; background: var(--model-rule)}
+  .truvi-map-branches::before, .truvi-map-branches::after {display: none}
 }
-.truvi-section .textlink {white-space: normal}
+.truvi-targets {padding: 12px 0; border-bottom: 1px solid var(--line)}
+.truvi-targets summary {color: var(--accent); cursor: pointer; width: fit-content}
+.truvi-targets table {width: 100%; border-collapse: collapse; table-layout: fixed; margin-top: 10px}
+.truvi-targets caption {text-align: left; color: var(--muted); font-size: 13px; margin-bottom: 6px}
+.truvi-targets th, .truvi-targets td {text-align: left; padding: 6px; border-bottom: 1px solid var(--line)}
+.truvi-targets thead th:first-child {width: 48%}
+.truvi-targets tbody th {font-weight: 550}

@@ -6,81 +6,110 @@
 <body><a class="skip" href="#main">Skip to content</a><header class="header"><nav class="wrap nav" aria-label="Main navigation"><a class="wordmark" href="../../">Joan Tomàs<span style="color:var(--accent)">.</span><small>Product portfolio</small></a><div class="navlinks"><a href="../../work/" >Work</a><a href="../../personal/" >Personal projects</a><a href="../../ai/" >AI</a><a href="../../about/" >About</a><a href="../../agents/" class="agent-link">For agents ↗</a></div></nav></header>
 <main id="main"><article class="wrap truvi-strategy">
     <header class="truvi-intro">
-      <a class="back" href="../../work/">← Back to work</a>
-      <p class="eyebrow">Truvi / Company-wide product strategy / FY2025–26</p>
-      <h1>How should Truvi<br>grow profitably?</h1>
-      <p class="truvi-deck">In short-term rental protection, more bookings can also mean more payouts and more work for operations. I led the definition of a company-wide product strategy that made those trade-offs visible before teams committed to a roadmap.</p>
-      <dl class="truvi-meta">
-        <div><dt>My role</dt><dd>Product Manager, Guest business</dd></div>
-        <div><dt>Scope</dt><dd>Company-wide strategy definition</dd></div>
-        <div><dt>Deliverable</dt><dd>Strategy proposal and target model</dd></div>
-      </dl>
+      <div class="truvi-context"><a class="back" href="../../work/">← Back to work</a><p class="eyebrow">Truvi / FY2025–26 strategy proposal</p></div>
+      <h1>How should Truvi grow profitably?</h1>
+      <p class="truvi-deck">As Guest Product Manager, I led the company-wide strategy definition and proposed testing the financial assumptions before teams committed to roadmaps.</p>
     </header>
 
-    <figure class="truvi-exhibit">
-      <h2>Follow the money through the business.</h2>
-      <div class="truvi-model">
-        <section>
-          <h3>Revenue streams</h3>
-          <dl>
-            <div><dt>Operator invoices</dt><dd>Billable bookings and operator revenue per booking</dd></div>
-            <div><dt>API invoices</dt><dd>API adoption and billed revenue</dd></div>
-            <div><dt>Guest purchases</dt><dd>Conversion and the mix of waivers and deposits</dd></div>
-          </dl>
-        </section>
-        <section>
-          <h3>Subtract payouts</h3>
-          <dl>
-            <div><dt>Damage waivers</dt><dd>Waiver payout rate</dd></div>
-            <div><dt>Host resolutions</dt><dd>Host resolution payout rate</dd></div>
-          </dl>
-        </section>
-        <div class="truvi-model-output">
-          <span class="eyebrow">Company planning metric</span>
-          <strong>Revenue retained after resolutions</strong>
-        </div>
+    <figure class="truvi-exhibit" aria-labelledby="truvi-model-title">
+      <div class="truvi-exhibit-head">
+        <h2 id="truvi-model-title">What does growth leave behind?</h2>
+        <span class="truvi-example">Fictional inputs · Model units</span>
       </div>
-      <figcaption>Reconstructed from the strategy’s FY26 target model. The rows show the drivers and payout rates the plan tracked. Figures and out-of-scope revenue are omitted.</figcaption>
+      <form class="truvi-calculator">
+        <div class="truvi-model-key" aria-hidden="true"><span>Business levers → Model inputs</span><span>Contribution to retained revenue</span></div>
+        <div class="truvi-model-row" data-kind="income">
+          <label for="truvi-amount-0"><span>Operator invoices</span><small>Billable bookings · Revenue per booking</small></label>
+          <div class="truvi-track" aria-hidden="true"><span style="--start:0%;--width:42%"></span></div>
+          <input id="truvi-amount-0" type="number" min="0" max="9999" step="1" value="42" required>
+        </div><div class="truvi-model-row" data-kind="income">
+          <label for="truvi-amount-1"><span>API invoices</span><small>API adoption · Billed revenue</small></label>
+          <div class="truvi-track" aria-hidden="true"><span style="--start:42%;--width:19%"></span></div>
+          <input id="truvi-amount-1" type="number" min="0" max="9999" step="1" value="19" required>
+        </div><div class="truvi-model-row" data-kind="income">
+          <label for="truvi-amount-2"><span>Guest purchases</span><small>Conversion · Waiver and deposit mix</small></label>
+          <div class="truvi-track" aria-hidden="true"><span style="--start:61%;--width:39%"></span></div>
+          <input id="truvi-amount-2" type="number" min="0" max="9999" step="1" value="39" required>
+        </div><div class="truvi-model-row" data-kind="payout">
+          <label for="truvi-amount-3"><span>Damage waiver payouts</span><small>Waiver payout rate</small></label>
+          <div class="truvi-track" aria-hidden="true"><span style="--start:76%;--width:24%"></span></div>
+          <input id="truvi-amount-3" type="number" min="0" max="9999" step="1" value="24" required>
+        </div><div class="truvi-model-row" data-kind="payout">
+          <label for="truvi-amount-4"><span>Host resolution payouts</span><small>Host resolution payout rate</small></label>
+          <div class="truvi-track" aria-hidden="true"><span style="--start:65%;--width:11%"></span></div>
+          <input id="truvi-amount-4" type="number" min="0" max="9999" step="1" value="11" required>
+        </div>
+        <div class="truvi-model-row truvi-model-total">
+          <div><strong>Revenue retained after resolutions</strong><small>In-scope revenue − both payouts</small></div>
+          <div class="truvi-track" aria-hidden="true"><span id="truvi-net-bar" style="--start:0%;--width:65%"></span></div>
+          <output id="truvi-net" aria-label="Revenue retained after resolutions">65</output>
+        </div>
+        <div class="truvi-calc-tools">
+          <p id="truvi-balance">100 revenue − 35 payouts = 65 retained</p>
+          <button type="reset">Reset example</button>
+        </div>
+      </form>
+      <figcaption>Reconstruction of the documented retained-revenue equation. Change the amounts to see the effect on retained revenue. The drivers at left trace the planning inputs. This demo edits the subtotals directly.</figcaption>
     </figure>
 
-    <section class="truvi-section truvi-split">
-      <h2>Test the assumptions before setting the targets.</h2>
-      <div>
-        <p>The model gave leadership a choice to examine. If operator revenue depended on more bookings, the team needed to justify its acquisition and retention assumptions, and operations had to be able to handle the volume. If it depended on earning more per booking, pricing was a lever the team could investigate. The payout rates mattered in either scenario because they changed how much of the growth Truvi would retain.</p>
-        <p>I proposed a working session around the target calculator. Leadership could change one assumption, see how it moved retained revenue, and ask which team or initiative could make that change plausible. The strategy went through multiple target scenarios while those assumptions were under discussion.</p>
+    <details class="truvi-targets">
+      <summary>Original FY26 planning figures</summary>
+      <table>
+        <caption>Approximate figures from the £4.6M retained-revenue planning scenario. The source rounds its revenue breakdown. The FY26 column contains targets.</caption>
+        <thead><tr><th scope="col">Metric</th><th scope="col">FY25 comparison</th><th scope="col">FY26 target</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Total in-scope revenue</th><td>£5.7M</td><td>£8.4M</td></tr><tr><th scope="row">Operator invoices</th><td>£1.6M</td><td>£2.1M</td></tr><tr><th scope="row">API invoices</th><td>£0.4M</td><td>£1.0M</td></tr><tr><th scope="row">Guest revenue</th><td>£3.6M</td><td>£5.2M</td></tr><tr><th scope="row">Damage waiver payout rate</th><td>65%</td><td>60%</td></tr><tr><th scope="row">Host resolution payout rate</th><td>12%</td><td>10%</td></tr><tr><th scope="row">Revenue retained after resolutions</th><td>—</td><td>£4.6M</td></tr>
+        </tbody>
+      </table>
+    </details>
+
+    <aside class="truvi-decision">
+      <h2>Which assumption can the team move?</h2>
+      <p>More billable bookings depended on acquisition, retention and operating capacity. More revenue per booking pointed to pricing. I proposed working through these assumptions with leadership, with payout rates in view so we could see how much of the growth Truvi would retain.</p>
+    </aside>
+
+    <section class="truvi-section" aria-labelledby="truvi-map">
+      <h2 id="truvi-map">From company goal to accountable teams</h2>
+      <div class="truvi-map">
+        <div class="truvi-map-root"><span class="eyebrow">Company goal</span><strong>Grow revenue retained after resolutions</strong></div>
+        <ul class="truvi-map-branches">
+          <li>
+            <h3>Sustainable revenue growth</h3><p>Expand core revenue</p>
+            <dl><div><dt>KPIs</dt><dd>Billable bookings<br>Operator revenue per booking</dd></div><div><dt>Accountability</dt><dd>Pillar owner, with cross-functional delivery</dd></div></dl>
+          </li><li>
+            <h3>Operational efficiency & risk</h3><p>Scale without matching manual overhead</p>
+            <dl><div><dt>KPIs</dt><dd>Support ticket volume<br>Resolution payout rate</dd></div><div><dt>Accountability</dt><dd>Pillar owner, with cross-functional delivery</dd></div></dl>
+          </li><li>
+            <h3>Customer success & trust</h3><p>Retain hosts and maintain trust</p>
+            <dl><div><dt>KPIs</dt><dd>Host retention<br>Customer satisfaction</dd></div><div><dt>Accountability</dt><dd>Pillar owner, with cross-functional delivery</dd></div></dl>
+          </li><li>
+            <h3>People & culture</h3><p>Sustain team capacity and engagement</p>
+            <dl><div><dt>KPIs</dt><dd>Employee engagement<br>Employee retention</dd></div><div><dt>Accountability</dt><dd>Pillar owner, with cross-functional delivery</dd></div></dl>
+          </li>
+        </ul>
       </div>
+      <p class="truvi-caption">Reconstructed from the proposed pillars and measures. Retention and satisfaction gave Customer Success a clear remit when weighing requests for growth work.</p>
     </section>
 
-    <section class="truvi-section">
-      <h2>Give each pillar a job and an owner.</h2>
-      <p class="truvi-reading">The proposal gave one person accountability for each pillar’s key results and drew delivery teams from across functions. Customer Success, for example, had an explicit brief to improve retention and satisfaction. That gave its owner a clear basis for evaluating requests to take on growth work.</p>
-      <div class="truvi-pillars">
-        <section><h3>Sustainable revenue growth</h3><p>Grow billable bookings and improve the revenue earned from each booking.</p><p class="truvi-signals">Billable bookings · Operator revenue per booking</p></section><section><h3>Operational efficiency & risk</h3><p>Use automation to handle more bookings and customers without increasing manual work at the same rate.</p><p class="truvi-signals">Support ticket volume · Resolution payouts</p></section><section><h3>Customer success & trust</h3><p>Give retention and customer satisfaction an explicit remit as new customers come on board.</p><p class="truvi-signals">Host retention · Customer satisfaction</p></section><section><h3>People & culture</h3><p>Track whether the teams responsible for delivery can sustain the work.</p><p class="truvi-signals">Employee engagement · Retention</p></section>
-      </div>
-    </section>
-
-    <section class="truvi-section">
-      <h2>Make each roadmap item explain its impact.</h2>
-      <p class="truvi-reading">I proposed that each pillar team name the metric an initiative would move and estimate by how much. That gave teams a way to compare expected impact, effort and dependencies before assigning an owner and placing the work in a quarter.</p>
+    <section class="truvi-section" aria-labelledby="truvi-roadmap">
+      <h2 id="truvi-roadmap">One KPI across four quarters</h2>
       <figure class="truvi-roadmap">
-        <figcaption>Reconstructed from the API expansion row in the draft growth roadmap. Each quarter proposed a different action against the same revenue metric.</figcaption>
-        <dl>
-          <div><dt>Q2 2025</dt><dd><strong>Launch an API sales playbook</strong></dd></div>
-          <div><dt>Q3 2025</dt><dd><strong>Expand self-serve onboarding</strong></dd></div>
-          <div><dt>Q4 2025</dt><dd><strong>Increase adoption through incentives</strong></dd></div>
-          <div><dt>Q1 2026</dt><dd><strong>Target enterprise API sales</strong></dd></div>
-        </dl>
+        <div class="truvi-timeline-label"><span>Sustainable revenue growth</span><strong>API revenue</strong></div>
+        <ol>
+          <li><span>Q2 2025</span><strong>Launch an API sales playbook</strong><span>Draft target · £100K → £196K</span></li><li><span>Q3 2025</span><strong>Expand self-serve onboarding</strong><span>Draft target · £196K → £245K</span></li><li><span>Q4 2025</span><strong>Increase adoption through incentives</strong><span>Draft target · £245K → £250K</span></li><li><span>Q1 2026</span><strong>Target enterprise API sales</strong><span>Draft target · £250K → £302K</span></li>
+        </ol>
+        <figcaption>API expansion row reconstructed from the draft roadmap. The amounts are planning targets for each quarter.</figcaption>
       </figure>
-      <p class="truvi-reading">The proposed monthly review brought teams back to actual KPI performance. If API revenue lagged, the growth team could revisit its adoption assumptions and re-evaluate the next initiative before committing more capacity.</p>
+      <p class="truvi-note">I proposed linking initiatives to an expected change in a KPI, then weighing impact, effort and dependencies before assigning owners and quarters. Monthly reviews would bring actual KPI performance back into those decisions.</p>
     </section>
 
-    <section class="truvi-section truvi-split" id="evidence">
+    <section class="truvi-section truvi-evidence" id="evidence">
       <h2>What I delivered</h2>
       <div>
-        <p>A strategy proposal and a target-setting model that linked financial assumptions to product decisions. The draft supplied example roadmaps, a way to assign accountability and a proposed review cadence. The case ends at the proposal stage. I can substantiate the planning work. Adoption of the final roadmap and its effect on retained revenue would require separate evidence.</p>
-        <p class="truvi-source">The metric, pillars and roadmap above are reconstructed from the Truvi Strategy &amp; 2025–2026 Goals working document. My role in leading the strategy definition is documented in my CV.</p>
-        <p><a class="textlink" href="../../cases/prio/">Explore the impact-to-effort tool used in guest-business planning ↗</a></p>
+        <p>A strategy proposal and a target-setting model. The FY2025–26 working document records the proposed levers, roadmap and review cadence. Evidence of adoption and business impact would require follow-up records.</p>
+        <a class="textlink" href="../../cases/prio/">See the guest-business prioritisation tool ↗</a>
       </div>
     </section>
+    <script type="module" src="../../assets/truvi-target.mjs"></script>
   </article></main><div class="wrap"><footer class="footer"><span>Joan Tomàs Ambròs · Barcelona</span><a href="../../about/#contact">Contact</a><a href="#main">Back to top ↑</a></footer></div>
 </body></html>
