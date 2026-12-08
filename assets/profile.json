@@ -1,0 +1,232 @@
+{
+  "schemaVersion": 1,
+  "name": "Joan Tomàs Ambròs",
+  "location": "Barcelona",
+  "contact": "https://www.linkedin.com/in/joantomas/",
+  "projects": [
+    {
+      "id": "ab",
+      "name": "The impact of a single button",
+      "company": "Truvi",
+      "role": "Product Manager",
+      "type": "Experiment",
+      "tags": [
+        "Experimentation",
+        "Analytics",
+        "UX"
+      ],
+      "keywords": [
+        "monetization",
+        "monetisation",
+        "checkout",
+        "payment",
+        "experiment",
+        "testing"
+      ],
+      "context": "On Truvi’s guest payment page, the continue button sat at the bottom of the content. Guests had to scroll to reach it. I wanted to know whether keeping the action in view would help guests proceed without changing the product, its price or the payment steps.",
+      "approach": "I led an A/B test comparing the original page with a version that kept the payment button visible as guests scrolled. Guest revenue was the primary metric. We also tracked payment rate, overall conversion and customer satisfaction so we could see whether a checkout gain came at a cost elsewhere.",
+      "outcome": "The floating button increased revenue per guest journey by 4.5% and payment rate by 3.1%. The experiment detected no statistically significant change in overall conversion or satisfaction. The team recommended rolling out the variant.",
+      "evidence": "Experiment results. The two checkout screens illustrate the placement change.",
+      "url": "https://joantoomas.github.io/portfolio/cases/ab/#evidence"
+    },
+    {
+      "id": "drunk",
+      "name": "Drunkimeter",
+      "company": "Independent",
+      "role": "Creator",
+      "type": "Personal",
+      "tags": [
+        "Prototype",
+        "FlutterFlow"
+      ],
+      "keywords": [],
+      "context": "Explore the experience of logging drinks during a social occasion.",
+      "approach": "Prototype drink logging, session management and a data model in FlutterFlow.",
+      "outcome": "A documented prototype and backlog, not a medical or safety tool.",
+      "evidence": "Product prototype exploring drink logging and session history.",
+      "url": "https://joantoomas.github.io/portfolio/cases/drunk/#evidence"
+    },
+    {
+      "id": "growth",
+      "name": "Scaling the guest business",
+      "company": "Truvi",
+      "role": "Product Manager",
+      "type": "Strategy",
+      "tags": [
+        "Growth",
+        "Revenue",
+        "Product leadership"
+      ],
+      "keywords": [
+        "annual",
+        "yearly",
+        "growth",
+        "yoy",
+        "ownership"
+      ],
+      "context": "Truvi sold to short-term rental operators, but guests used the product. I owned the guest-facing product area. The roadmap had to support operators’ protection needs while giving guests a clear path through the steps required for their stay.",
+      "approach": "I worked with engineering, design and data across discovery, delivery and optimisation. I tracked completion alongside monetisation: guests can finish some journeys without paying, and a higher payment rate does not automatically mean the whole experience improved.",
+      "outcome": "B2C revenue grew 47% year on year, and the guest vertical represented 30% of total company revenue, as reported in my CV. These were team and business outcomes. The checkout experiment below shows a specific change with separately measured impact.",
+      "evidence": "The annual growth figure gives the scale of the business outcome. The A/B test isolates the effect of one product decision.",
+      "url": "https://joantoomas.github.io/portfolio/cases/growth/#evidence"
+    },
+    {
+      "id": "guest",
+      "name": "Reimagining the Guest Journey",
+      "company": "Truvi",
+      "role": "Product Manager",
+      "type": "Product",
+      "tags": [
+        "Discovery",
+        "UX",
+        "Delivery"
+      ],
+      "keywords": [],
+      "context": "Before a stay, a guest could be asked to provide details, accept an agreement, verify their identity and choose a protection option. Each step had a different purpose, but the guest experienced them as one task they needed to finish.",
+      "approach": "I worked with the team on the end-to-end journey, from discovery and design through delivery and experimentation. We looked at what guests expected at each step, what the flow asked them to do and where they might stop. That gave us a way to think about trust and completion across the whole journey.",
+      "outcome": "The team shipped multiple iterations of the guest experience. This case focuses on my product scope and the trade-offs in the flow; the checkout experiment is a narrower example with a measured outcome.",
+      "evidence": "The diagram illustrates the journey. It is not a production screenshot or a claim that one redesign caused a measured lift.",
+      "url": "https://joantoomas.github.io/portfolio/cases/guest/#evidence"
+    },
+    {
+      "id": "nimpo",
+      "name": "Nimpo",
+      "company": "Independent",
+      "role": "Creator & Product Builder",
+      "type": "Personal",
+      "tags": [
+        "AI",
+        "Mobile app",
+        "End-to-end building"
+      ],
+      "keywords": [
+        "ai",
+        "artificial intelligence",
+        "llm",
+        "pingo",
+        "mission",
+        "missions",
+        "builder",
+        "path"
+      ],
+      "context": "People often start meaningful projects but struggle to break them into actionable steps and maintain momentum.",
+      "approach": "I designed the flow around three decisions: capture the outcome a person wants, break it into milestones, and give the next mission a concrete deliverable. The original app designs below follow one example from roadmap to first task.",
+      "outcome": "In the app’s curated “Build your first app” path, the first milestone is an idea on a screen. Mission one asks the builder to finish “My app helps ___ to ___.” It passes three checks: it addresses the app goal, the action is specific, and the finished sentence is observable. Validating demand still requires feedback from a potential user.",
+      "evidence": "Worked example from the curated app path. The earlier product designs above show how the roadmap and mission experience evolved.",
+      "url": "https://joantoomas.github.io/portfolio/cases/nimpo/#evidence"
+    },
+    {
+      "id": "nuwe",
+      "name": "Building a company from zero",
+      "company": "Nuwe",
+      "role": "Co-founder & CPO",
+      "type": "Product",
+      "tags": [
+        "0→1",
+        "Entrepreneurship",
+        "Leadership"
+      ],
+      "keywords": [
+        "founder",
+        "founded",
+        "cofounder",
+        "startup",
+        "scratch",
+        "funding"
+      ],
+      "context": "Nuwe brought developers and employers together around technical challenges. Employers needed to see how someone approached work they might actually do on the job. Developers needed a way to show what they could build.",
+      "approach": "The product used employer-backed challenges as the point of contact. Developers could work on a brief, and employers could help shape it around the problems their teams faced. As co-founder and CPO, I led discovery, tested acquisition and monetisation models, and worked with investors on how growth assumptions affected the roadmap.",
+      "outcome": "The team built a product from scratch, tested different business models and raised $1M in venture funding. The funding was a company milestone; the product work was about turning uncertain assumptions into things we could put in front of users.",
+      "evidence": "The funding was a company milestone. The product mechanism is also documented in Lanzadera’s profile of Nuwe.",
+      "url": "https://joantoomas.github.io/portfolio/cases/nuwe/#evidence"
+    },
+    {
+      "id": "prio",
+      "name": "Prioritisation, with a business lens",
+      "company": "Truvi",
+      "role": "Product Manager",
+      "type": "Tool",
+      "tags": [
+        "Prioritisation",
+        "Decision making",
+        "Business impact"
+      ],
+      "keywords": [
+        "calculator",
+        "prioritization",
+        "prioritisation",
+        "effort"
+      ],
+      "context": "Two initiatives can both support the same goal and still make very different demands on the team. The guest-business planning workbook put an impact estimate and an effort estimate beside each initiative.",
+      "approach": "The worksheet divides estimated impact by estimated effort. Comparing the ratios brings the assumptions into the discussion: a smaller opportunity can move ahead if it takes substantially less effort.",
+      "outcome": "Use the comparison below to see when the ordering changes. The inputs are fictional and use a common scale for each estimate.",
+      "evidence": "Reconstruction of the impact-to-effort calculation in the guest-business planning worksheet.",
+      "url": "https://joantoomas.github.io/portfolio/cases/prio/#evidence"
+    },
+    {
+      "id": "service",
+      "name": "Connecting drivers and employers",
+      "company": "Service Club",
+      "role": "Product Manager",
+      "type": "Product",
+      "tags": [
+        "Marketplace",
+        "Discovery",
+        "Growth"
+      ],
+      "keywords": [
+        "marketplace",
+        "driver",
+        "courier",
+        "logistics"
+      ],
+      "context": "The Drivers product had to work for two people: a courier looking for a relevant job and an employer trying to fill a role.",
+      "approach": "I defined the product vision in phases with the CEO and CTO. The early Drivers roadmap put finding a first paying client ahead of broad acquisition. On the candidate side, the work included expanding entry points into job applications.",
+      "outcome": "The roadmap defined how to test the employer proposition and then expand the marketplace. The diagram shows the candidate flow from discovery to matching.",
+      "evidence": "Reconstruction of the Drivers product roadmap. Acquiring the first client was a planning objective.",
+      "url": "https://joantoomas.github.io/portfolio/cases/service/#evidence"
+    },
+    {
+      "id": "strategy",
+      "name": "Defining a company-wide strategy",
+      "company": "Truvi",
+      "role": "Product Manager",
+      "type": "Strategy",
+      "tags": [
+        "Business strategy",
+        "Product leadership",
+        "OKRs"
+      ],
+      "keywords": [
+        "strategy",
+        "strategic",
+        "leadership",
+        "roadmap",
+        "okr",
+        "goals"
+      ],
+      "context": "I owned the guest-facing product at Truvi. When I led the definition of the following year’s product strategy, a company revenue target on its own gave the team little guidance about what to build.",
+      "approach": "I connected the financial objective to levers that teams could influence. In the guest journey, payment rate and revenue per journey give different signals. Tracking both makes it possible to examine the value of a checkout change alongside how often guests pay. The strategy proposed assigning owners to key results, estimating the business impact of initiatives and reviewing progress monthly.",
+      "outcome": "The work produced a strategy and a target-setting model that connected financial assumptions with roadmap choices. For an example of a decision with measured results, follow the separate checkout experiment.",
+      "evidence": "Reconstruction of the planning method for 2025–26. The targets describe proposed outcomes.",
+      "url": "https://joantoomas.github.io/portfolio/cases/strategy/#evidence"
+    },
+    {
+      "id": "triella",
+      "name": "Triella",
+      "company": "Independent",
+      "role": "Creator",
+      "type": "Personal",
+      "tags": [
+        "Product concept",
+        "Story mapping"
+      ],
+      "keywords": [],
+      "context": "An exploration of a new relationship and social product concept.",
+      "approach": "Map user stories and explore onboarding, profiles, matching and group interactions.",
+      "outcome": "Concept and functional exploration; no launch claim.",
+      "evidence": "User story mapping and product concept.",
+      "url": "https://joantoomas.github.io/portfolio/cases/triella/#evidence"
+    }
+  ]
+}
