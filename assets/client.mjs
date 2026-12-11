@@ -1,4 +1,4 @@
-import { findCases } from "./search.mjs";
+import { search } from "./search.mjs";
 
 const root = new URL("../", import.meta.url);
 const legacy = location.hash.slice(1);
@@ -23,34 +23,6 @@ for (const button of document.querySelectorAll("[data-filter]")) {
     });
   };
 }
-const calc = document.querySelector(".calc");
-if (calc) {
-  const score = (label) => {
-    const impact = calc.querySelector(
-      "[name=impact" + label + "]",
-    ).valueAsNumber;
-    const effort = calc.querySelector(
-      "[name=effort" + label + "]",
-    ).valueAsNumber;
-    return impact >= 0 && effort > 0 ? impact / effort : NaN;
-  };
-  calc.oninput = () => {
-    const a = score("A"),
-      b = score("B");
-    const format = new Intl.NumberFormat("en", { maximumSignificantDigits: 5 });
-    document.querySelector("#ranking").textContent =
-      Number.isFinite(a) && Number.isFinite(b)
-        ? "A scores " +
-          format.format(a) +
-          ". B scores " +
-          format.format(b) +
-          ". " +
-          (a === b
-            ? "The scores are tied."
-            : (a > b ? "A" : "B") + " ranks first.")
-        : "Enter a non-negative impact and a positive effort for both initiatives.";
-  };
-}
 const copy = document.querySelector("#copy");
 if (copy)
   copy.onclick = async () => {
@@ -71,39 +43,171 @@ const form = document.querySelector("#askform");
 if (form) {
   const input = document.querySelector("#askquery"),
     output = document.querySelector("#askanswer");
-  const projects = JSON.parse(
-    document.querySelector("#search-data").textContent,
-  );
-  const search = () => {
-    const matches = findCases(input.value, projects);
-    const panel = document.createElement("div");
-    panel.className = "answer";
-    const title = document.createElement("h3");
-    title.textContent = matches.length
-      ? "From the portfolio"
-      : "No supported answer";
-    panel.append(title);
-    for (const item of matches) {
-      const link = document.createElement("a");
-      link.href = new URL("cases/" + item.id + "/#evidence", root);
-      link.textContent = item.name + " ↗";
-      const answer = document.createElement("p");
-      answer.textContent = item.outcome;
-      panel.append(answer, link);
+  const index = JSON.parse(document.querySelector("#search-data").textContent);
+  const el = (tag, cls, text) => {
+    const node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (text) node.textContent = text;
+    return node;
+  };
+  const run = () => {
+    const { entries, cases } = search(input.value, index);
+    const panel = el("div", "answer");
+    if (!entries.length && !cases.length) {
+      panel.append(
+        el("h3", "", "No supported answer"),
+        "Try a company, a capability or a question like “a difficult decision”.",
+      );
+      output.replaceChildren(panel);
+      return;
     }
-    if (!matches.length)
-      panel.append("Try a company, a capability or a project name.");
+    panel.append(el("h3", "", "From the portfolio"));
+    const list = el("div", "hits");
+    for (const entry of entries) {
+      const link = el("a", "hit");
+      link.href = entry.url.replace(/^https:\/\/[^/]+\/portfolio\//, root.href);
+      link.append(
+        el("span", "hitkind", entry.kind + " · " + entry.company),
+        el("strong", "", entry.title),
+        el("p", "", entry.text.length > 230 ? entry.text.slice(0, 228).replace(/\s\S*$/, "") + "…" : entry.text),
+      );
+      list.append(link);
+    }
+    panel.append(list);
+    if (cases.length) {
+      const related = el("div", "hitcases");
+      related.append(el("span", "", "Case studies"));
+      for (const item of cases) {
+        const link = el("a", "", item.name + " ↗");
+        link.href = new URL("cases/" + item.id + "/", root);
+        related.append(link);
+      }
+      panel.append(related);
+    }
     output.replaceChildren(panel);
+    form.closest(".discover")?.classList.add("has-answer");
   };
   form.onsubmit = (event) => {
     event.preventDefault();
-    search();
+    run();
   };
   document.querySelectorAll("[data-question]").forEach(
     (button) =>
       (button.onclick = () => {
         input.value = button.textContent.replace(/ ↗$/, "");
-        search();
+        run();
       }),
   );
+}
+
+// Truvi: highlight the levers each initiative moved.
+const tree = document.querySelector("[data-tree]");
+if (tree)
+  tree.querySelectorAll("[data-hit]").forEach((button) => {
+    button.onclick = () => {
+      const on = button.getAttribute("aria-pressed") !== "true";
+      tree.querySelectorAll("[data-hit]").forEach((b) => b.setAttribute("aria-pressed", String(b === button && on)));
+      const hit = on ? button.dataset.hit.split(" ") : [];
+      tree.classList.toggle("focus", on);
+      tree.querySelectorAll("[data-lever]").forEach((n) => n.classList.toggle("lit", hit.includes(n.dataset.lever)));
+    };
+  });
+
+// Truvi: the scenario model (per-guest values from April 2024).
+const model = document.querySelector("[data-model]");
+if (model) {
+  const value = (name) => model.querySelector(`[name=${name}]`).valueAsNumber / 100;
+  const base = 0.7 * 0.65 * (0.75 * 21.8 + 0.25 * 6.36);
+  const update = () => {
+    const rpgj = value("start") * value("finish") * (value("waiver") * 21.8 + (1 - value("waiver")) * 6.36 + value("hero") * 9.5);
+    for (const name of ["start", "finish", "waiver", "hero"])
+      model.querySelector(`[data-out=${name}]`).textContent = Math.round(value(name) * 1000) / 10 + "%";
+    model.querySelector("[data-rpgj]").textContent = "€" + rpgj.toFixed(2);
+    const delta = Math.round((rpgj / base - 1) * 100);
+    model.querySelector("[data-delta]").textContent =
+      Math.abs(delta) < 1 ? "Starting point" : (delta > 0 ? "+" : "") + delta + "% vs starting point";
+  };
+  model.oninput = () => {
+    model.querySelectorAll("[data-preset]").forEach((b) => b.setAttribute("aria-pressed", "false"));
+    update();
+  };
+  model.querySelectorAll("[data-preset]").forEach((button) => {
+    button.onclick = () => {
+      const values = button.dataset.preset.split(",");
+      ["start", "finish", "waiver", "hero"].forEach((name, i) => (model.querySelector(`[name=${name}]`).value = values[i]));
+      update();
+      model.querySelectorAll("[data-preset]").forEach((b) => b.setAttribute("aria-pressed", String(b === button)));
+    };
+  });
+  update();
+}
+
+// Truvi hub: side rail appears after the header and follows the chapter in view.
+const rail = document.querySelector(".tv-rail");
+if (rail && "IntersectionObserver" in window) {
+  const head = document.querySelector(".tv-head");
+  new IntersectionObserver(([e]) => rail.classList.toggle("on", !e.isIntersecting)).observe(head);
+  const links = [...rail.querySelectorAll("[data-rail]")];
+  const spy = new IntersectionObserver(
+    (entries) => {
+      for (const e of entries) if (e.isIntersecting) links.forEach((a) => a.classList.toggle("lit", a.dataset.rail === e.target.id));
+    },
+    { rootMargin: "-35% 0px -60% 0px" },
+  );
+  links.forEach((a) => { const s = document.getElementById(a.dataset.rail); if (s) spy.observe(s); });
+}
+
+// Prioritisation on the metric tree: uplift on a lever -> revenue per guest journey -> per effort point.
+const prio = document.querySelector("[data-prio]");
+if (prio) {
+  const base = { start: 70, finish: 65, waiver: 75, hero: 0 };
+  const price = { waiver: 21.81, deposit: 6.36, hero: 9.5 };
+  const levers = ["finish", "start", "waiver", "hero"];
+  const names = Object.fromEntries([...prio.querySelectorAll("[data-init]")].map((r) => [r.dataset.init, r.querySelector("b").textContent]));
+  const rpg = (v) => (v.waiver / 100) * price.waiver + (1 - v.waiver / 100) * price.deposit + (v.hero / 100) * price.hero;
+  const rpgj = (v) => (v.start / 100) * (v.finish / 100) * rpg(v);
+  const b0 = rpgj(base);
+  const pct = (x) => (x >= 0 ? "+" : "") + (Math.round(x * 1000) / 10).toFixed(1) + "%";
+  const eur = (x) => "€" + x.toFixed(2);
+  const q = (sel) => prio.querySelector(sel);
+  const update = (focus) => {
+    const all = { ...base };
+    const scores = [];
+    for (const k of levers) {
+      const on = q(`[data-on="${k}"]`).checked;
+      const up = Math.max(0, Number(q(`[data-up="${k}"]`).value) || 0);
+      const effort = Number(q(`[data-effort="${k}"]`).value) || 1;
+      const alone = { ...base, [k]: Math.min(100, base[k] + up) };
+      const gain = rpgj(alone) / b0 - 1;
+      q(`[data-rev="${k}"]`).textContent = pct(gain);
+      q(`[data-score="${k}"]`).textContent = (Math.round((gain * 1000) / effort) / 10).toFixed(1);
+      q(`[data-init="${k}"]`).classList.toggle("off", !on);
+      if (on) { all[k] = Math.min(100, base[k] + up); scores.push([k, gain / effort]); }
+    }
+    q('[data-val="start"]').textContent = all.start + "%";
+    q('[data-val="finish"]').textContent = all.finish + "%";
+    q('[data-val="waiver"]').textContent = all.waiver + "%";
+    q('[data-val="deposit"]').textContent = 100 - all.waiver + "%";
+    q('[data-val="hero"]').textContent = all.hero + "%";
+    q('[data-val="rpg"]').textContent = eur(rpg(all));
+    q('[data-val="rpgj"]').textContent = eur(rpgj(all));
+    q('[data-val="rpgj-delta"]').textContent = pct(rpgj(all) / b0 - 1) + " with all selected initiatives";
+    prio.querySelectorAll("[data-node]").forEach((n) => n.classList.toggle("changed", n.dataset.node in all && all[n.dataset.node] !== base[n.dataset.node]));
+    scores.sort((a, b) => b[1] - a[1]);
+    const max = scores[0]?.[1] || 1;
+    q("[data-rank]").innerHTML = scores
+      .map(([k, s]) => `<li data-for="${k}"><span>${names[k]}</span><i style="width:${Math.max(4, (s / max) * 100)}%"></i><b>${(Math.round(s * 1000) / 10).toFixed(1)}</b></li>`)
+      .join("");
+  };
+  const light = (k) => {
+    prio.querySelectorAll("[data-node]").forEach((n) => n.classList.toggle("lit", !!k && (n.dataset.node === k || n.dataset.node === "rpgj" || (["waiver", "hero"].includes(k) && n.dataset.node === "rpg") || (k === "waiver" && n.dataset.node === "deposit"))));
+  };
+  prio.addEventListener("input", () => update());
+  prio.addEventListener("change", () => update());
+  prio.querySelectorAll("[data-init]").forEach((r) => {
+    r.addEventListener("mouseenter", () => light(r.dataset.init));
+    r.addEventListener("focusin", () => light(r.dataset.init));
+    r.addEventListener("mouseleave", () => light(null));
+  });
+  update();
 }

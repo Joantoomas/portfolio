@@ -1,22 +1,61 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Prioritisation, with a business lens — Joan Tomàs</title><meta name="description" content="Making trade-offs explicit and connecting initiatives to outcomes."><link rel="canonical" href="https://joantoomas.github.io/portfolio/cases/prio/">
-<meta property="og:title" content="Prioritisation, with a business lens — Joan Tomàs"><meta property="og:description" content="Making trade-offs explicit and connecting initiatives to outcomes."><meta property="og:url" content="https://joantoomas.github.io/portfolio/cases/prio/">
-<link rel="stylesheet" href="../../assets/style.css?v=6dc76ea9df"><script type="module" src="../../assets/client.mjs"></script></head>
+<title>Prioritising on the metric tree — Joan Tomàs</title><meta name="description" content="Every initiative hangs off a branch of the metric tree, which turns its uplift into revenue. Effort turns that into an order."><link rel="canonical" href="https://joantoomas.github.io/portfolio/cases/prio/">
+<meta property="og:title" content="Prioritising on the metric tree — Joan Tomàs"><meta property="og:description" content="Every initiative hangs off a branch of the metric tree, which turns its uplift into revenue. Effort turns that into an order."><meta property="og:url" content="https://joantoomas.github.io/portfolio/cases/prio/">
+<link rel="stylesheet" href="../../assets/style.css?v=c134374d25"><script type="module" src="../../assets/client.mjs"></script></head>
 <body><a class="skip" href="#main">Skip to content</a><header class="header"><nav class="wrap nav" aria-label="Main navigation"><a class="wordmark" href="../../">Joan Tomàs<span style="color:var(--accent)">.</span><small>Product portfolio</small></a><div class="navlinks"><a href="../../work/" >Work</a><a href="../../personal/" >Personal projects</a><a href="../../ai/" >AI</a><a href="../../about/" >About</a></div></nav></header>
-<main id="main"><div class="wrap detail"><div class="pagehead"><a class="back" href="../../work/">← Back to work</a>
-    <div class="eyebrow">Truvi / Tool</div><h1>Prioritisation, with a business lens</h1><p>Making trade-offs explicit and connecting initiatives to outcomes.</p></div><div class="visual tool" role="img" aria-label="Illustrative representation of Prioritisation, with a business lens"><span class="vislabel">Truvi / Tool</span><div class="mini-table"><div class="tr"><span>Initiative</span><span>Impact</span><span>Effort</span><span>Score</span></div><div class="tr"><span>Initiative A</span><span>9</span><span>3</span><strong>3.0</strong></div><div class="tr"><span>Initiative B</span><span>8</span><span>4</span><strong>2.0</strong></div><div class="tr"><span>Initiative C</span><span>6</span><span>5</span><strong>1.2</strong></div></div><span class="visnote">Illustration</span></div>
-    <div class="detailsmeta"><div><span class="eyebrow">Role</span><b>Product Manager</b></div><div><span class="eyebrow">Organisation</span><b>Truvi</b></div><div><span class="eyebrow">Focus</span><b>Prioritisation · Decision making · Business impact</b></div></div>
-    
-    <article class="article"><h2>Context</h2><p>Two initiatives can both support the same goal and still make very different demands on the team. The guest-business planning workbook put an impact estimate and an effort estimate beside each initiative.</p><h2>The work</h2><p>The worksheet divides estimated impact by estimated effort. Comparing the ratios brings the assumptions into the discussion: a smaller opportunity can move ahead if it takes substantially less effort.</p>
-    <h2 id="evidence">Outcomes &amp; evidence</h2><p>Use the comparison below to see when the ordering changes. The inputs are fictional and use a common scale for each estimate.</p>
-    <section class="calc"><h2>Compare two initiatives</h2><p>Estimate impact on the same goal and effort on a common scale. The example uses fictional inputs.</p>
-    <fieldset><legend>Initiative A</legend>
-      <label>Impact <input type="number" min="0" step="any" name="impactA" value="8" required></label>
-      <label>Effort <input type="number" min="0" step="any" name="effortA" value="4" required></label></fieldset><fieldset><legend>Initiative B</legend>
-      <label>Impact <input type="number" min="0" step="any" name="impactB" value="6" required></label>
-      <label>Effort <input type="number" min="0" step="any" name="effortB" value="2" required></label></fieldset>
-    <output id="ranking" aria-live="polite">A scores 2. B scores 3. B ranks first.</output></section><div class="evidence">Reconstruction of the impact-to-effort calculation in the guest-business planning worksheet. </div>
-    <p><a class="textlink" href="../../cases/strategy/">Defining a company-wide strategy ↗</a></p>
-    <div class="detailcta"><a class="cta" href="../../work/">Explore more work ↗</a><a class="textlink" href="https://www.linkedin.com/in/joantomas/">Get in touch ↗</a></div></article></div></main><div class="wrap"><footer class="footer"><span>Joan Tomàs Ambròs · Barcelona</span><span class="footerlinks"><a href="../../about/#contact">Contact</a><a href="../../agents/">For agents</a></span><a href="#main">Back to top ↑</a></footer></div>
+<main id="main"><article class="wrap tv-hub pr-page">
+  <header class="tv-head"><a class="back" href="../../cases/growth/">← Truvi · guest business</a><p class="eyebrow">Truvi / Tool · Prioritisation</p>
+    <h1>Prioritising on <em>the metric tree.</em></h1>
+    <p class="tv-deck">Every initiative hangs off a branch of the tree. The tree turns its expected uplift into revenue per guest journey, and effort turns that into an order. It took the debate from “which feature feels bigger” to “which branch is worth more per unit of effort”.</p>
+  </header>
+  <section class="tv-chapter" id="tool" aria-labelledby="tool-title"><div class="tv-chead"><span class="tv-n">01</span><div><p class="eyebrow">Try it</p><h2 id="tool-title">From a lever to revenue.</h2></div></div>
+    <p class="tv-lead">The starting point is the real April 2024 model: 70% of guests start the journey, 65% of starters finish, and each paying guest is worth €17.95. Default uplifts are the scenarios from the planning model; effort uses the original 1–3 scores. Change any of them and watch the order move.</p>
+    <div class="pr-tool" data-prio>
+  <div class="pr-tree" aria-label="Metric tree: revenue per guest journey is the product of start rate, completion and revenue per guest">
+  <div class="pr-root" data-node="rpgj"><span class="eyebrow">North star</span><b>Revenue per guest journey</b><div class="pr-rootval"><span data-val="rpgj-base">€8.17</span><i>→</i><strong data-val="rpgj">€8.17</strong></div><small data-val="rpgj-delta">All selected initiatives together</small></div>
+  <div class="pr-eq"><span>=</span></div>
+  <div class="pr-row"><div class="pr-node " data-node="start"><small>Guests who start</small><b data-val="start">70%</b></div><span class="pr-op">×</span><div class="pr-node " data-node="finish"><small>Starters who finish</small><b data-val="finish">65%</b></div><span class="pr-op">×</span><div class="pr-node pr-sum" data-node="rpg"><small>Revenue per guest</small><b data-val="rpg">€17.95</b></div></div>
+  <div class="pr-eq pr-eq-right"><span>=</span></div>
+  <div class="pr-row pr-row-sub"><div class="pr-node " data-node="waiver"><small>Waiver share × €21.81</small><b data-val="waiver">75%</b></div><span class="pr-op">+</span><div class="pr-node pr-derived" data-node="deposit"><small>Deposit share × €6.36</small><b data-val="deposit">25%</b></div><span class="pr-op">+</span><div class="pr-node " data-node="hero"><small>Check-in Hero × €9.50</small><b data-val="hero">0%</b></div></div>
+  <div class="pr-guards"><span class="eyebrow">Guardrails · not converted to revenue</span><div><span>CSAT</span><span>Trustpilot</span><span>Support tickets</span></div></div>
+</div>
+  <div class="pr-side">
+    <p class="eyebrow">Initiatives · edit the uplift and the effort</p>
+    <div class="pr-inits"><div class="pr-init" data-init="finish">
+    <label class="pr-check"><input type="checkbox" checked data-on="finish"><span><b>Fix drop-offs inside the journey</b><small>Moves: Starters who finish</small></span></label>
+    <label class="pr-in"><span>Uplift</span><span class="pr-field">+<input type="number" min="0" max="30" step="0.5" value="10" data-up="finish">pp</span></label>
+    <label class="pr-in"><span>Effort</span><select data-effort="finish"><option selected>1</option><option>2</option><option>3</option></select></label>
+    <div class="pr-out"><b data-rev="finish">+0%</b><small>revenue</small></div>
+    <div class="pr-out pr-score"><b data-score="finish">0</b><small>per effort point</small></div>
+  </div><div class="pr-init" data-init="start">
+    <label class="pr-check"><input type="checkbox" checked data-on="start"><span><b>Get more guests to open the journey</b><small>Moves: Guests who start</small></span></label>
+    <label class="pr-in"><span>Uplift</span><span class="pr-field">+<input type="number" min="0" max="30" step="0.5" value="5" data-up="start">pp</span></label>
+    <label class="pr-in"><span>Effort</span><select data-effort="start"><option>1</option><option selected>2</option><option>3</option></select></label>
+    <div class="pr-out"><b data-rev="start">+0%</b><small>revenue</small></div>
+    <div class="pr-out pr-score"><b data-score="start">0</b><small>per effort point</small></div>
+  </div><div class="pr-init" data-init="waiver">
+    <label class="pr-check"><input type="checkbox" checked data-on="waiver"><span><b>Shift the payment mix towards the waiver</b><small>Moves: Guests choosing the waiver</small></span></label>
+    <label class="pr-in"><span>Uplift</span><span class="pr-field">+<input type="number" min="0" max="30" step="0.5" value="5" data-up="waiver">pp</span></label>
+    <label class="pr-in"><span>Effort</span><select data-effort="waiver"><option>1</option><option selected>2</option><option>3</option></select></label>
+    <div class="pr-out"><b data-rev="waiver">+0%</b><small>revenue</small></div>
+    <div class="pr-out pr-score"><b data-score="waiver">0</b><small>per effort point</small></div>
+  </div><div class="pr-init" data-init="hero">
+    <label class="pr-check"><input type="checkbox" checked data-on="hero"><span><b>Offer Check-in Hero in the journey</b><small>Moves: Guests adding Check-in Hero</small></span></label>
+    <label class="pr-in"><span>Uplift</span><span class="pr-field">+<input type="number" min="0" max="30" step="0.5" value="10" data-up="hero">pp</span></label>
+    <label class="pr-in"><span>Effort</span><select data-effort="hero"><option>1</option><option selected>2</option><option>3</option></select></label>
+    <div class="pr-out"><b data-rev="hero">+0%</b><small>revenue</small></div>
+    <div class="pr-out pr-score"><b data-score="hero">0</b><small>per effort point</small></div>
+  </div></div>
+    <div class="pr-rank"><p class="eyebrow">Order · revenue uplift per effort point</p><ol data-rank></ol></div>
+  </div>
+</div>
+  </section>
+  <section class="tv-chapter" id="why" aria-labelledby="why-title"><div class="tv-chead"><span class="tv-n">02</span><div><p class="eyebrow">Decision</p><h2 id="why-title">What it decided.</h2></div></div>
+    <p class="tv-lead">Completion came out on top by a wide margin: one effort point, and the biggest revenue lever in the tree. That is why the year’s bet was the guest journey redesign and not a new product first.</p>
+    <div class="tv-deep"><a href="../../cases/growth/#bet"><span class="eyebrow">Truvi · The bet</span><b>Trust, drop-offs or new revenue</b><i>↗</i></a><a href="../../cases/growth/#model"><span class="eyebrow">Truvi · The model</span><b>Scenario model and targets</b><i>↗</i></a></div>
+    <figure class="art art-doc"><div class="art-frame"><span class="art-label">Original sheet · Prio Initiatives</span><a class="art-doc" href="../../assets/truvi/sheet-prio.jpg" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="../../assets/truvi/sheet-prio.jpg" width="2002" height="1336" alt="The original: each goal in the tree, classified and scored for impact and effort, with discovery and delivery steps underneath. This page turns the impact column into money. Numbers blurred."><span class="art-open">Open full page ↗</span></a></div><figcaption>The original: each goal in the tree, classified and scored for impact and effort, with discovery and delivery steps underneath. This page turns the impact column into money. Numbers blurred.</figcaption></figure>
+  </section>
+  <div class="detailcta"><a class="cta" href="../../cases/growth/">Back to the guest business ↗</a><a class="textlink" href="../../work/">All work ↗</a></div>
+</article></main><div class="wrap"><footer class="footer"><span>Joan Tomàs Ambròs · Barcelona</span><span class="footerlinks"><a href="../../about/#contact">Contact</a><a href="../../agents/">For agents</a></span><a href="#main">Back to top ↑</a></footer></div>
 </body></html>
