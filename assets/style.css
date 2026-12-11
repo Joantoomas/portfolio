@@ -3184,7 +3184,8 @@ input:focus-visible {
 }
 @media (min-width: 1300px) { .tv-rail { display: none; } }
 @media (min-width: 1420px) {
-  .tv-rail { display: flex; left: calc((100vw - 1240px) / 2 + 16px); width: 150px; }
+  /* Sits in the gutter left of the content column ((100vw - 1040px) / 2), never over it. */
+  .tv-rail { display: flex; left: calc((100vw - 1040px) / 2 - 174px); width: 150px; }
 }
 @media (max-width: 640px) { .tv-pieces { margin-right: 0; padding-right: 0; } }
 
@@ -3297,6 +3298,7 @@ input:focus-visible {
   .rm-job:before { left: -21px; top: 40px; }
   .rm-head h3 { font-size: 28px; }
   .rm-feature .visual { min-height: 260px; }
+  .rm-feature .visual.nimpo { aspect-ratio: auto; min-height: 260px; }
   .rm-units { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 8px; padding-bottom: 4px; }
   .rm-unit { flex: 0 0 148px; scroll-snap-align: start; }
 }
@@ -3372,3 +3374,64 @@ input:focus-visible {
   .rm-feature .nm-card-phones img { height: 170px; }
   .rm-feature .nm-card-phones img:nth-child(2) { height: 195px; }
 }
+.rm-feature .visual.nimpo { aspect-ratio: 16 / 9; min-height: 0; }
+.nm-realvis .rv-desk { position: absolute; left: 6%; top: 10%; width: 70%; height: auto; border-radius: 10px; border: 1px solid #ffffff1f; box-shadow: 0 30px 60px #0009; }
+.nm-realvis .rv-phone { position: absolute; right: 7%; top: 13%; width: 20%; height: auto; border-radius: 16px; border: 1px solid #ffffff2a; box-shadow: 0 30px 60px #000a; transform: rotate(3deg); }
+.rm-filters { margin: 4px 0 6px; }
+.rm-kpis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 4px 0 16px; }
+.rm-kpi { border: 1px solid #2c2f34; border-radius: 10px; padding: 10px 12px; background: #17181b; margin: 0; }
+.rm-kpi dt { font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.rm-kpi dd { margin: 4px 0 0; }
+.rm-kpi b { display: block; font-size: 20px; letter-spacing: -0.02em; color: var(--text); }
+.rm-kpi span { display: block; font-size: 11.5px; line-height: 1.3; color: var(--muted); margin-top: 2px; }
+.rm-kpi-flag { border-style: dashed; }
+.rm-kpi-flag b { color: #c9d3ea; }
+.rm-job { transition: opacity 0.25s; }
+.rm-job.rm-off { opacity: 0.28; }
+.rm-unit[hidden] { display: none; }
+.measure-lead { max-width: 60ch; margin: 12px 0 26px; }
+.measure-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.measure-list li { display: flex; gap: 16px; border: 1px solid var(--line); border-radius: 12px; padding: 20px; background: #17181b; }
+.measure-n { font-size: 12px; color: var(--accent); letter-spacing: 0.06em; padding-top: 4px; }
+.measure-list h3 { font-size: 18px; margin: 0 0 6px; letter-spacing: -0.01em; }
+.measure-list p { color: var(--muted); font-size: 14px; margin: 0 0 10px; }
+@media (max-width: 760px) { .measure-list { grid-template-columns: minmax(0, 1fr); } }
+.rm-feature .rv-stats, .rm-feature .sc-realvis .rv-badge { display: none; }
+
+/* ── Nimpo page: the app's night sky behind hero and screens. ── */
+.rm-kpi-soon { grid-column: 1 / -1; }
+.nm-band {
+  --stars: radial-gradient(1.2px 1.2px at 12% 18%, #ffffffb0, transparent), radial-gradient(1px 1px at 38% 72%, #ffffff80, transparent), radial-gradient(1.4px 1.4px at 66% 34%, #ffffffa0, transparent), radial-gradient(1px 1px at 84% 82%, #ffffff70, transparent), radial-gradient(1px 1px at 52% 8%, #ffffff90, transparent);
+  background: var(--stars), radial-gradient(ellipse at 88% 0%, #c98a2c55, transparent 45%), radial-gradient(ellipse at 70% 60%, #0e7c8666, transparent 60%), linear-gradient(180deg, #0c2a30, #0f1316 92%);
+  background-size: 260px 220px, 260px 220px, 260px 220px, 260px 220px, 260px 220px, auto, auto, auto;
+  border-bottom: 1px solid #ffffff10;
+}
+.nm-band .nm-hero { padding-bottom: 70px; }
+.nm-band .nm-hero h1 { font-size: clamp(64px, 9vw, 128px); letter-spacing: -0.05em; }
+.nm-band .nm-hero-phones { background: radial-gradient(ellipse at 50% 55%, #f5c84c33, transparent 55%); }
+.nm-chip { position: absolute; z-index: 3; padding: 9px 14px; border-radius: 12px; background: #10262bdd; border: 1px solid #ffffff22; color: #f5c84c; font-weight: 700; font-size: 13px; box-shadow: 0 14px 30px #0008; backdrop-filter: blur(6px); white-space: nowrap; }
+.nm-chip-1 { left: 2%; bottom: 16%; color: #9fe3d0; }
+.nm-chip-2 { right: 2%; top: 8%; }
+.nm-chip-3 { right: 0; bottom: 22%; color: #f39a3d; }
+.nm-stage {
+  position: relative; padding: 38px 32px 30px; border-radius: 22px; border: 1px solid #ffffff14;
+  background: radial-gradient(1.2px 1.2px at 12% 18%, #ffffff90, transparent), radial-gradient(1px 1px at 66% 34%, #ffffff70, transparent), radial-gradient(1px 1px at 38% 72%, #ffffff60, transparent),
+    radial-gradient(ellipse at 50% 0%, color-mix(in srgb, var(--c) 30%, transparent), transparent 65%), linear-gradient(180deg, #0f2a2f, #121619);
+  background-size: 240px 200px, 240px 200px, 240px 200px, auto, auto;
+}
+.nm-stage img { box-shadow: 0 24px 50px #000a; }
+.nm-stage .nm-v-flow figure:nth-child(odd) img { transform: translateY(10px); }
+.nm-stage .nm-v-bento figure { background: #10181bcc; }
+.nm-soon { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 30px; align-items: center; padding: 30px 32px; margin-bottom: 18px; border-radius: 18px; border: 1px dashed color-mix(in srgb, var(--c) 60%, transparent); background: radial-gradient(ellipse at 0% 0%, color-mix(in srgb, var(--c) 20%, transparent), transparent 60%), var(--surface); }
+.nm-soon-big { font-size: clamp(34px, 4vw, 54px); letter-spacing: -0.035em; line-height: 1; margin: 10px 0 12px; color: var(--text); }
+.nm-soon p:last-child { color: var(--muted); font-size: 14.5px; margin: 0; max-width: 52ch; }
+.nm-soon-gauges { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.nm-soon-gauges div { aspect-ratio: 1; border-radius: 50%; border: 2px dashed #ffffff22; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 10px; }
+.nm-soon-gauges b { font-size: 26px; color: var(--c); }
+.nm-soon-gauges span { font-size: 11px; color: var(--muted); line-height: 1.25; margin-top: 4px; }
+@media (max-width: 900px) {
+  .nm-soon { grid-template-columns: minmax(0, 1fr); }
+  .nm-chip { font-size: 11px; padding: 7px 10px; }
+  .nm-stage { padding: 24px 16px; }
+}
+@media (max-width: 640px) { .nm-v-funnel div { min-width: max-content; max-width: 100%; } }

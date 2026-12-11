@@ -23,6 +23,25 @@ for (const button of document.querySelectorAll("[data-filter]")) {
     });
   };
 }
+// Home roadmap: filter units of work by tag; jobs with no match fade back.
+for (const button of document.querySelectorAll("[data-rmf]")) {
+  button.onclick = () => {
+    const tag = button.dataset.rmf;
+    document.querySelectorAll("[data-rmf]").forEach((item) => {
+      item.classList.toggle("active", item === button);
+      item.setAttribute("aria-pressed", String(item === button));
+    });
+    document.querySelectorAll(".rm-job").forEach((job) => {
+      let hits = 0;
+      job.querySelectorAll(".rm-unit").forEach((u) => {
+        const on = tag === "All" || u.dataset.tags.split(" ").includes(tag);
+        u.hidden = !on;
+        hits += on;
+      });
+      job.classList.toggle("rm-off", tag !== "All" && !hits);
+    });
+  };
+}
 const copy = document.querySelector("#copy");
 if (copy)
   copy.onclick = async () => {
