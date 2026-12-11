@@ -252,7 +252,7 @@
       ],
       "context": "Service Club Delivery connected couriers looking for work with companies that needed drivers. The Drivers product had to work for both sides: a courier looking for a relevant job and an employer trying to fill a role fast, cheaply and without the chaos of hiring. The business goal was simple and hard: start selling and create recurring revenue.",
       "approach": "With the CEO and CTO I defined the product vision in phases and sequenced it around proof before scale: one pilot client retained for three months, then five pilots, then broad acquisition, with monthly churn under 10% as a guardrail. On the courier side I redid the whole candidate flow and expanded the entry points into job applications. On the employer side I built a lead-generation page for sales.",
-      "outcome": "Courier conversion, from entering the platform to applying for a job and completing the application, improved by 41%. The phased plan defined how to test the employer proposition before expanding the marketplace.",
+      "outcome": "Rebuilding the candidate flow improved courier conversion by 41%, from entering the platform to applying for a job and completing the application. The phased plan defined how to test the employer proposition before expanding the marketplace.",
       "evidence": "Conversion as reported in my CV. The pilot sequence and churn guardrail were planning objectives, not results.",
       "url": "https://joantoomas.github.io/portfolio/cases/service/#evidence"
     },
@@ -687,8 +687,8 @@
       "case": "service",
       "caseName": "Sequencing a two-sided marketplace",
       "company": "Service Club Delivery",
-      "title": "+41% courier conversion improvement",
-      "text": "Courier conversion, from entering the platform to applying for a job and completing the application, improved by 41%.",
+      "title": "+41% courier conversion from the candidate-flow rebuild",
+      "text": "Rebuilding the candidate flow improved courier conversion by 41%, from entering the platform to applying for a job and completing the application.",
       "tags": [
         "conversion",
         "funnel",
@@ -705,7 +705,7 @@
       "caseName": "Sequencing a two-sided marketplace",
       "company": "Service Club Delivery",
       "title": "Redesigning the candidate flow end to end",
-      "text": "I redid the whole candidate flow and expanded the entry points into job applications, to bring in more couriers and generate more marketing-qualified leads.",
+      "text": "I redid the whole candidate flow and expanded the entry points into job applications, to bring in more couriers and generate more marketing-qualified leads. It improved courier conversion by 41%.",
       "tags": [
         "UX",
         "discovery",

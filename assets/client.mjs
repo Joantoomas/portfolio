@@ -230,3 +230,31 @@ if (prio) {
   });
   update();
 }
+
+// Back links return to wherever the visitor came from (Home, Work, another case), not a fixed list.
+const from = (() => {
+  try {
+    const u = new URL(document.referrer);
+    return u.origin === location.origin && u.pathname.startsWith(root.pathname) && u.pathname !== location.pathname ? u : null;
+  } catch {
+    return null;
+  }
+})();
+if (from) {
+  const rest = from.pathname.slice(root.pathname.length).replace(/index\.html$/, "");
+  const names = { "": "home", "work/": "work", "personal/": "personal projects", "ai/": "AI", "about/": "about", "agents/": "agents" };
+  let moved = false;
+  addEventListener("hashchange", () => (moved = true));
+  for (const a of document.querySelectorAll("a.back")) {
+    if (new URL(a.href).pathname !== from.pathname) {
+      a.href = from.href;
+      a.textContent = "← Back" + (rest in names ? " to " + names[rest] : "");
+    }
+    a.onclick = (e) => {
+      if (!moved && history.length > 1) {
+        e.preventDefault();
+        history.back();
+      }
+    };
+  }
+}
