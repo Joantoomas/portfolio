@@ -70,12 +70,13 @@
       "tags": [
         "Flutter",
         "Firebase",
-        "Real-time"
+        "Real-time",
+        "Consumer UX"
       ],
       "keywords": [],
-      "context": "During a night out it is easy to lose count, and hard to keep an eye on each other. The idea: log a drink in one tap and see a rough estimate of your blood alcohol level, alone or in a shared session with friends.",
-      "approach": "Built in Flutter with Firebase: email accounts, one-tap drink logging (including a drink you forgot earlier), a live estimate gauge based on the Widmark formula, and shared sessions that friends join with a six-character code and follow in real time.",
-      "outcome": "The code, tests and cloud backend are in place, with session summaries and history synced to the cloud. Next: a personal estimate that learns each person's own constants instead of population averages. Full end-to-end testing on a device is still pending.",
+      "context": "During a night out it is easy to lose count, and the user has seconds of attention. The app had to adapt to that moment: log a drink in one tap, see a rough estimate, alone or with friends.",
+      "approach": "Four builds over ten months (June 2025 to April 2026): FlutterFlow and Firebase, a Lovable prototype, a local-first Flutter rebuild with Riverpod coded with AI agents, then Firebase Auth and Firestore for shared sessions friends join with a six-character code. The estimate uses the Widmark formula.",
+      "outcome": "A working prototype with accounts, one-tap logging, a live estimate gauge, shared real-time sessions, summaries and cloud history, with Android and iOS builds. No store release and no user metrics. Next directions: a personal estimate, a separate effect score and a night companion.",
       "evidence": "Estimates are for awareness only and never a basis for deciding whether to drive.",
       "url": "https://joantoomas.github.io/portfolio/cases/drunk/#evidence"
     },
