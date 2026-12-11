@@ -284,18 +284,19 @@
       "id": "triella",
       "name": "Triella",
       "company": "Independent",
-      "role": "Creator",
+      "role": "Creator: product, research and the app",
       "type": "Personal",
       "tags": [
-        "Product concept",
-        "Product design",
-        "AI design tools"
+        "0→1",
+        "Product discovery",
+        "Marketplace",
+        "Flutter"
       ],
       "keywords": [],
-      "context": "Most social apps optimise for scrolling. Triella explores the opposite: a small, curated group of three, matched on psychology, with safety and a real plan built into the flow.",
-      "approach": "I mapped the flow from sign-up to a first plan in ten screens and explored three visual systems with an AI design tool, keeping the flow identical so the directions could be compared. Key decisions: no swiping, identity verification before matching, and a chat that unlocks only when someone proposes a time.",
-      "outcome": "A complete concept flow in three visual directions and a backend prototype. No launch claim.",
-      "evidence": "Design files for the full flow in three directions.",
+      "context": "It began as an app for consensual experiences between more than two people. Research and six weeks of iteration turned it into a social chemistry app: curated trios, psychological compatibility and real meetups, with no swiping.",
+      "approach": "Survey of 126 people in Barcelona (Feb 2026), a liquidity simulation for three-person matching, a 15-question compatibility survey with a proposed triad score, safety from the alpha, and a Flutter app built with AI coding agents. North star: successful trio experiences.",
+      "outcome": "At least one real meetup between three people, the behaviour the alpha set out to test. Survey: 11 of 126 would surely use such an app and 84 would only use it for free. No product–market fit or public launch claimed.",
+      "evidence": "Survey results (aggregate), my product documents, screens captured from the Flutter app and the design files of three explored directions.",
       "url": "https://joantoomas.github.io/portfolio/cases/triella/#evidence"
     }
   ],
