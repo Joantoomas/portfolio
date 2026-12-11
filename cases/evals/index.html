@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How good is an AI-written path? — Joan Tomàs</title><meta name="description" content="A blind eval system for Nimpo&#39;s AI coach, with a control group and quality, cost and time limits."><link rel="canonical" href="https://joantoomas.github.io/portfolio/cases/evals/">
+<meta property="og:title" content="How good is an AI-written path? — Joan Tomàs"><meta property="og:description" content="A blind eval system for Nimpo&#39;s AI coach, with a control group and quality, cost and time limits."><meta property="og:url" content="https://joantoomas.github.io/portfolio/cases/evals/">
+<link rel="stylesheet" href="../../assets/style.css?v=243f7a1a3a"><script type="module" src="../../assets/client.mjs"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><header class="header"><nav class="wrap nav" aria-label="Main navigation"><a class="wordmark" href="../../">Joan Tomàs<span style="color:var(--accent)">.</span><small>Product portfolio</small></a><div class="navlinks"><a href="../../work/" >Work</a><a href="../../personal/" >Personal projects</a><a href="../../ai/" >AI</a><a href="../../about/" >About</a><a href="../../agents/" class="agent-link">For agents ↗</a></div></nav></header>
+<main id="main"><article class="wrap nm nm-evals">
+  <header class="nm-evals-head">
+    <a class="back" href="../../cases/nimpo/">← Back to Nimpo</a>
+    <p class="eyebrow">Nimpo · AI quality</p>
+    <h1>How good is an AI-written path?</h1>
+    <p class="nm-deck">I built an eval system that compares how Nimpo writes paths against alternatives: blind, against a control, with cost and time limits.</p>
+  </header>
+
+  <figure class="nm-score" aria-labelledby="nm-score-title">
+    <h2 id="nm-score-title">First round: every candidate misses a limit</h2>
+    <div class="nm-score-table" role="table" aria-label="Pilot round results by configuration">
+      <div class="nm-score-row nm-score-th" role="row"><span role="columnheader">Configuration</span><span role="columnheader">Quality /5</span><span role="columnheader">Severe errors</span><span role="columnheader">Cost / path <small>limit $0.60</small></span><span role="columnheader">Time / path <small>limit 3 min</small></span><span role="columnheader">Result</span></div>
+      <div class="nm-score-row" role="row">
+        <span role="cell"><b>A</b> Live app</span>
+        <span role="cell" class="nm-over"><i class="nm-bar" style="--v:55.99999999999999%"></i>2.8</span>
+        <span role="cell" class="nm-over">33%</span>
+        <span role="cell">$0.28</span>
+        <span role="cell">1.9 min</span>
+        <span role="cell" class="nm-verdict">Baseline today</span>
+      </div><div class="nm-score-row" role="row">
+        <span role="cell"><b>B</b> Path skill</span>
+        <span role="cell"><i class="nm-bar" style="--v:94%"></i>4.7</span>
+        <span role="cell">0%</span>
+        <span role="cell">$0.53</span>
+        <span role="cell" class="nm-over">3.3 min</span>
+        <span role="cell" class="nm-verdict">Too slow</span>
+      </div><div class="nm-score-row" role="row">
+        <span role="cell"><b>C</b> Skill + reviewer</span>
+        <span role="cell"><i class="nm-bar" style="--v:98.00000000000001%"></i>4.9</span>
+        <span role="cell">0%</span>
+        <span role="cell" class="nm-over">$1.08</span>
+        <span role="cell" class="nm-over">5.8 min</span>
+        <span role="cell" class="nm-verdict">Best quality, over budget</span>
+      </div><div class="nm-score-row" role="row">
+        <span role="cell"><b>D</b> Skill on Sonnet</span>
+        <span role="cell"><i class="nm-bar" style="--v:94%"></i>4.7</span>
+        <span role="cell">0%</span>
+        <span role="cell">$0.55</span>
+        <span role="cell" class="nm-over">4.0 min</span>
+        <span role="cell" class="nm-verdict">Loses every pair to C</span>
+      </div><div class="nm-score-row" role="row">
+        <span role="cell"><b>E</b> Control, no skill</span>
+        <span role="cell"><i class="nm-bar" style="--v:94%"></i>4.7</span>
+        <span role="cell" class="nm-over">67%</span>
+        <span role="cell">$0.24</span>
+        <span role="cell">1.9 min</span>
+        <span role="cell" class="nm-verdict">Format errors</span>
+      </div>
+    </div>
+    <figcaption>The reviewer version won all three blind comparisons against the live app, but costs about $1.08 and 5.8 minutes per path. For now, the live app keeps its current engine. Pilot: 3 invented goals per configuration; cost and time are estimates at API prices.</figcaption>
+  </figure>
+
+  <ul class="nm-chips">
+    <li>5 configurations, one of them a control</li>
+    <li>Blind judge; each pair judged twice in swapped order</li>
+    <li>Quality, cost and time limits decide</li>
+    <li>Length bias measured</li>
+  </ul>
+
+  <section class="nm-tools" aria-label="The real tools">
+    <figure class="nm-shot nm-shot-wide"><img loading="lazy" decoding="async" width="1800" height="1250" src="../../assets/nimpo/evals-run.jpg" alt="Round panel: five configurations with scores, cost and time, and pairwise comparisons."><figcaption>Round panel. The real tool, in Catalan.</figcaption></figure>
+    <figure class="nm-shot"><img loading="lazy" decoding="async" width="1540" height="790" src="../../assets/nimpo/evals-provador.jpg" alt="Path tester comparing the same goal written with Opus, Sonnet and Haiku."><figcaption>Path tester: one goal, three models, side by side.</figcaption></figure>
+    <figure class="nm-shot"><img loading="lazy" decoding="async" width="1800" height="1250" src="../../assets/nimpo/evals-dashboard.jpg" alt="Eval dashboard with the latest round and score charts per dimension."><figcaption>Dashboard that tracks every round.</figcaption></figure>
+  </section>
+
+  <p class="nm-more"><a class="textlink" href="../../cases/nimpo/">Explore Nimpo ↗</a></p>
+</article></main><div class="wrap"><footer class="footer"><span>Joan Tomàs Ambròs · Barcelona</span><a href="../../about/#contact">Contact</a><a href="#main">Back to top ↑</a></footer></div>
+</body></html>

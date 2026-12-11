@@ -36,15 +36,41 @@
       "role": "Creator",
       "type": "Personal",
       "tags": [
-        "Prototype",
-        "FlutterFlow"
+        "Flutter",
+        "Firebase",
+        "Real-time"
       ],
       "keywords": [],
-      "context": "Explore the experience of logging drinks during a social occasion.",
-      "approach": "Prototype drink logging, session management and a data model in FlutterFlow.",
-      "outcome": "A documented prototype and backlog, not a medical or safety tool.",
-      "evidence": "Product prototype exploring drink logging and session history.",
+      "context": "During a night out it is easy to lose count, and hard to keep an eye on each other. The idea: log a drink in one tap and see a rough estimate of your blood alcohol level, alone or in a shared session with friends.",
+      "approach": "Built in Flutter with Firebase: email accounts, one-tap drink logging (including a drink you forgot earlier), a live estimate gauge based on the Widmark formula, and shared sessions that friends join with a six-character code and follow in real time.",
+      "outcome": "The code, tests and cloud backend are in place, with session summaries and history synced to the cloud. Full end-to-end testing on a device is still pending.",
+      "evidence": "Estimates are for awareness only and never a basis for deciding whether to drive.",
       "url": "https://joantoomas.github.io/portfolio/cases/drunk/#evidence"
+    },
+    {
+      "id": "evals",
+      "name": "How good is an AI-written path?",
+      "company": "Nimpo",
+      "role": "Creator & Product Builder",
+      "type": "Personal",
+      "tags": [
+        "AI evals",
+        "LLM quality",
+        "Cost"
+      ],
+      "keywords": [
+        "evals",
+        "evaluation",
+        "llm",
+        "quality",
+        "cost",
+        "judge"
+      ],
+      "context": "Pingo, Nimpo's AI coach, writes a personal path for any goal. Before changing how it writes, I needed a way to tell whether a path is actually better.",
+      "approach": "I built an eval system that compares the live app with alternative configurations and a control without instructions, using invented goals. A blind judge scores each path and judges every pair twice in swapped order. A candidate must also stay within cost and time limits per path.",
+      "outcome": "In the first pilot round, the version with a reviewer won all three blind comparisons against the live app, but cost about $1.08 and took 5.8 minutes per path, above the $0.60 and 3-minute limits. The sample is small: it tests the system, not a final verdict.",
+      "evidence": "Pilot round of 10 December 2026: 3 invented goals per configuration. Cost and time are estimates at API prices.",
+      "url": "https://joantoomas.github.io/portfolio/cases/evals/#evidence"
     },
     {
       "id": "growth",
@@ -66,7 +92,7 @@
       ],
       "context": "Truvi sold to short-term rental operators, but guests used the product. I owned the guest-facing product area. The roadmap had to support operators’ protection needs while giving guests a clear path through the steps required for their stay.",
       "approach": "I worked with engineering, design and data across discovery, delivery and optimisation. I tracked completion alongside monetisation: guests can finish some journeys without paying, and a higher payment rate does not automatically mean the whole experience improved.",
-      "outcome": "B2C revenue grew 47% year on year, and the guest vertical represented 30% of total company revenue, as reported in my CV. These were team and business outcomes. The checkout experiment below shows a specific change with separately measured impact.",
+      "outcome": "B2C revenue grew 47% year on year, and the guest vertical represented 30% of total company revenue, as reported in my CV. A new monetisation product launched in the same period reached 11% conversion. These were team and business outcomes. The checkout experiment below shows a specific change with separately measured impact.",
       "evidence": "The annual growth figure gives the scale of the business outcome. The A/B test isolates the effect of one product decision.",
       "url": "https://joantoomas.github.io/portfolio/cases/growth/#evidence"
     },
@@ -109,10 +135,10 @@
         "builder",
         "path"
       ],
-      "context": "People often start meaningful projects but struggle to break them into actionable steps and maintain momentum.",
-      "approach": "I designed the flow around three decisions: capture the outcome a person wants, break it into milestones, and give the next mission a concrete deliverable. The original app designs below follow one example from roadmap to first task.",
-      "outcome": "In the app’s curated “Build your first app” path, the first milestone is an idea on a screen. Mission one asks the builder to finish “My app helps ___ to ___.” It passes three checks: it addresses the app goal, the action is specific, and the finished sentence is observable. Validating demand still requires feedback from a potential user.",
-      "evidence": "Worked example from the curated app path. The earlier product designs above show how the roadmap and mission experience evolved.",
+      "context": "People start meaningful goals and lose momentum when the next step is unclear.",
+      "approach": "Nimpo turns a goal into a path of milestones and one small daily mission. Pingo, an AI coach, reads the goal, asks only when it matters, refuses unsafe goals and writes a path at the person's level. I designed and built it end to end with AI coding agents: from first commit on 20 November 2026 to TestFlight on 2 December and nimpo.app on 7 December.",
+      "outcome": "Nimpo is in closed beta on iOS, Android and web, in English, Spanish and Catalan. The page shows real screens of the current app.",
+      "evidence": "Real screens captured from the app in December 2026, plus the project's history: 114 merged pull requests and 92 logged decisions.",
       "url": "https://joantoomas.github.io/portfolio/cases/nimpo/#evidence"
     },
     {
@@ -182,7 +208,7 @@
       ],
       "context": "The Drivers product had to work for two people: a courier looking for a relevant job and an employer trying to fill a role.",
       "approach": "I defined the product vision in phases with the CEO and CTO. The early Drivers roadmap put finding a first paying client ahead of broad acquisition. On the candidate side, the work included expanding entry points into job applications.",
-      "outcome": "The roadmap defined how to test the employer proposition and then expand the marketplace. The diagram shows the candidate flow from discovery to matching.",
+      "outcome": "The roadmap defined how to test the employer proposition and then expand the marketplace. The diagram shows the candidate flow from discovery to matching. The courier conversion rate to job offerings rose to 41%, as reported in my CV.",
       "evidence": "Reconstruction of the Drivers product roadmap. Acquiring the first client was a planning objective.",
       "url": "https://joantoomas.github.io/portfolio/cases/service/#evidence"
     },

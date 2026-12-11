@@ -2,10 +2,10 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>For agents — Joan Tomàs</title><meta name="description" content="Joan Tomàs Ambròs, product manager and co-founder. Explore strategy, experiments and independently built products."><link rel="canonical" href="https://joantoomas.github.io/portfolio/agents/">
 <meta property="og:title" content="For agents — Joan Tomàs"><meta property="og:description" content="Joan Tomàs Ambròs, product manager and co-founder. Explore strategy, experiments and independently built products."><meta property="og:url" content="https://joantoomas.github.io/portfolio/agents/">
-<link rel="stylesheet" href="../assets/style.css"><script type="module" src="../assets/client.mjs"></script></head>
+<link rel="stylesheet" href="../assets/style.css?v=243f7a1a3a"><script type="module" src="../assets/client.mjs"></script></head>
 <body><a class="skip" href="#main">Skip to content</a><header class="header"><nav class="wrap nav" aria-label="Main navigation"><a class="wordmark" href="../">Joan Tomàs<span style="color:var(--accent)">.</span><small>Product portfolio</small></a><div class="navlinks"><a href="../work/" >Work</a><a href="../personal/" >Personal projects</a><a href="../ai/" >AI</a><a href="../about/" >About</a><a href="../agents/" aria-current="page" class="active">For agents ↗</a></div></nav></header>
 <main id="main"><div class="wrap"><div class="pagehead"><div class="eyebrow">For agents</div><h1>Structured profile.</h1>
-   <p>10 case studies with project context, product decisions and links to the evidence.</p>
+   <p>11 case studies with project context, product decisions and links to the evidence.</p>
    <a class="textlink" href="../assets/profile.json">Open the JSON file ↗</a></div>
    <button id="copy" class="copy">Copy JSON</button><pre class="json" id="json">{
   &quot;schemaVersion&quot;: 1,
@@ -45,15 +45,41 @@
       &quot;role&quot;: &quot;Creator&quot;,
       &quot;type&quot;: &quot;Personal&quot;,
       &quot;tags&quot;: [
-        &quot;Prototype&quot;,
-        &quot;FlutterFlow&quot;
+        &quot;Flutter&quot;,
+        &quot;Firebase&quot;,
+        &quot;Real-time&quot;
       ],
       &quot;keywords&quot;: [],
-      &quot;context&quot;: &quot;Explore the experience of logging drinks during a social occasion.&quot;,
-      &quot;approach&quot;: &quot;Prototype drink logging, session management and a data model in FlutterFlow.&quot;,
-      &quot;outcome&quot;: &quot;A documented prototype and backlog, not a medical or safety tool.&quot;,
-      &quot;evidence&quot;: &quot;Product prototype exploring drink logging and session history.&quot;,
+      &quot;context&quot;: &quot;During a night out it is easy to lose count, and hard to keep an eye on each other. The idea: log a drink in one tap and see a rough estimate of your blood alcohol level, alone or in a shared session with friends.&quot;,
+      &quot;approach&quot;: &quot;Built in Flutter with Firebase: email accounts, one-tap drink logging (including a drink you forgot earlier), a live estimate gauge based on the Widmark formula, and shared sessions that friends join with a six-character code and follow in real time.&quot;,
+      &quot;outcome&quot;: &quot;The code, tests and cloud backend are in place, with session summaries and history synced to the cloud. Full end-to-end testing on a device is still pending.&quot;,
+      &quot;evidence&quot;: &quot;Estimates are for awareness only and never a basis for deciding whether to drive.&quot;,
       &quot;url&quot;: &quot;https://joantoomas.github.io/portfolio/cases/drunk/#evidence&quot;
+    },
+    {
+      &quot;id&quot;: &quot;evals&quot;,
+      &quot;name&quot;: &quot;How good is an AI-written path?&quot;,
+      &quot;company&quot;: &quot;Nimpo&quot;,
+      &quot;role&quot;: &quot;Creator &amp; Product Builder&quot;,
+      &quot;type&quot;: &quot;Personal&quot;,
+      &quot;tags&quot;: [
+        &quot;AI evals&quot;,
+        &quot;LLM quality&quot;,
+        &quot;Cost&quot;
+      ],
+      &quot;keywords&quot;: [
+        &quot;evals&quot;,
+        &quot;evaluation&quot;,
+        &quot;llm&quot;,
+        &quot;quality&quot;,
+        &quot;cost&quot;,
+        &quot;judge&quot;
+      ],
+      &quot;context&quot;: &quot;Pingo, Nimpo&#39;s AI coach, writes a personal path for any goal. Before changing how it writes, I needed a way to tell whether a path is actually better.&quot;,
+      &quot;approach&quot;: &quot;I built an eval system that compares the live app with alternative configurations and a control without instructions, using invented goals. A blind judge scores each path and judges every pair twice in swapped order. A candidate must also stay within cost and time limits per path.&quot;,
+      &quot;outcome&quot;: &quot;In the first pilot round, the version with a reviewer won all three blind comparisons against the live app, but cost about $1.08 and took 5.8 minutes per path, above the $0.60 and 3-minute limits. The sample is small: it tests the system, not a final verdict.&quot;,
+      &quot;evidence&quot;: &quot;Pilot round of 10 December 2026: 3 invented goals per configuration. Cost and time are estimates at API prices.&quot;,
+      &quot;url&quot;: &quot;https://joantoomas.github.io/portfolio/cases/evals/#evidence&quot;
     },
     {
       &quot;id&quot;: &quot;growth&quot;,
@@ -75,7 +101,7 @@
       ],
       &quot;context&quot;: &quot;Truvi sold to short-term rental operators, but guests used the product. I owned the guest-facing product area. The roadmap had to support operators’ protection needs while giving guests a clear path through the steps required for their stay.&quot;,
       &quot;approach&quot;: &quot;I worked with engineering, design and data across discovery, delivery and optimisation. I tracked completion alongside monetisation: guests can finish some journeys without paying, and a higher payment rate does not automatically mean the whole experience improved.&quot;,
-      &quot;outcome&quot;: &quot;B2C revenue grew 47% year on year, and the guest vertical represented 30% of total company revenue, as reported in my CV. These were team and business outcomes. The checkout experiment below shows a specific change with separately measured impact.&quot;,
+      &quot;outcome&quot;: &quot;B2C revenue grew 47% year on year, and the guest vertical represented 30% of total company revenue, as reported in my CV. A new monetisation product launched in the same period reached 11% conversion. These were team and business outcomes. The checkout experiment below shows a specific change with separately measured impact.&quot;,
       &quot;evidence&quot;: &quot;The annual growth figure gives the scale of the business outcome. The A/B test isolates the effect of one product decision.&quot;,
       &quot;url&quot;: &quot;https://joantoomas.github.io/portfolio/cases/growth/#evidence&quot;
     },
@@ -118,10 +144,10 @@
         &quot;builder&quot;,
         &quot;path&quot;
       ],
-      &quot;context&quot;: &quot;People often start meaningful projects but struggle to break them into actionable steps and maintain momentum.&quot;,
-      &quot;approach&quot;: &quot;I designed the flow around three decisions: capture the outcome a person wants, break it into milestones, and give the next mission a concrete deliverable. The original app designs below follow one example from roadmap to first task.&quot;,
-      &quot;outcome&quot;: &quot;In the app’s curated “Build your first app” path, the first milestone is an idea on a screen. Mission one asks the builder to finish “My app helps ___ to ___.” It passes three checks: it addresses the app goal, the action is specific, and the finished sentence is observable. Validating demand still requires feedback from a potential user.&quot;,
-      &quot;evidence&quot;: &quot;Worked example from the curated app path. The earlier product designs above show how the roadmap and mission experience evolved.&quot;,
+      &quot;context&quot;: &quot;People start meaningful goals and lose momentum when the next step is unclear.&quot;,
+      &quot;approach&quot;: &quot;Nimpo turns a goal into a path of milestones and one small daily mission. Pingo, an AI coach, reads the goal, asks only when it matters, refuses unsafe goals and writes a path at the person&#39;s level. I designed and built it end to end with AI coding agents: from first commit on 20 November 2026 to TestFlight on 2 December and nimpo.app on 7 December.&quot;,
+      &quot;outcome&quot;: &quot;Nimpo is in closed beta on iOS, Android and web, in English, Spanish and Catalan. The page shows real screens of the current app.&quot;,
+      &quot;evidence&quot;: &quot;Real screens captured from the app in December 2026, plus the project&#39;s history: 114 merged pull requests and 92 logged decisions.&quot;,
       &quot;url&quot;: &quot;https://joantoomas.github.io/portfolio/cases/nimpo/#evidence&quot;
     },
     {
@@ -191,7 +217,7 @@
       ],
       &quot;context&quot;: &quot;The Drivers product had to work for two people: a courier looking for a relevant job and an employer trying to fill a role.&quot;,
       &quot;approach&quot;: &quot;I defined the product vision in phases with the CEO and CTO. The early Drivers roadmap put finding a first paying client ahead of broad acquisition. On the candidate side, the work included expanding entry points into job applications.&quot;,
-      &quot;outcome&quot;: &quot;The roadmap defined how to test the employer proposition and then expand the marketplace. The diagram shows the candidate flow from discovery to matching.&quot;,
+      &quot;outcome&quot;: &quot;The roadmap defined how to test the employer proposition and then expand the marketplace. The diagram shows the candidate flow from discovery to matching. The courier conversion rate to job offerings rose to 41%, as reported in my CV.&quot;,
       &quot;evidence&quot;: &quot;Reconstruction of the Drivers product roadmap. Acquiring the first client was a planning objective.&quot;,
       &quot;url&quot;: &quot;https://joantoomas.github.io/portfolio/cases/service/#evidence&quot;
     },
