@@ -2557,3 +2557,220 @@ input:focus-visible {
     font-size: 28px;
   }
 }
+
+/* ── Home simplified: hero actions, solo search, contact band, footer links. ── */
+.herocta {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  margin-top: 26px;
+  flex-wrap: wrap;
+}
+.heroaside .herocta .cta {
+  margin-top: 0;
+}
+.discover-solo {
+  grid-template-columns: 1fr;
+  margin: 84px 0 0;
+}
+.discover-solo .askpanel {
+  padding: 34px;
+}
+.contactband {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-top: 84px;
+  padding: 40px;
+  border-radius: 16px;
+  background:
+    radial-gradient(ellipse at 85% 30%, #a5b7df22, transparent 60%),
+    var(--surface);
+  border: 1px solid var(--line);
+}
+.contactband h2 {
+  font-size: clamp(32px, 4vw, 48px);
+}
+.contactband p {
+  color: var(--muted);
+  margin-top: 8px;
+}
+.footerlinks {
+  display: flex;
+  gap: 22px;
+}
+.detailcta {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+@media (max-width: 560px) {
+  .discover-solo .askpanel,
+  .contactband {
+    padding: 24px;
+  }
+  .discover-solo,
+  .contactband {
+    margin-top: 60px;
+  }
+}
+
+/* ── Home: Nimpo spot with a mini pack of pillar cards. ── */
+.discover {
+  grid-template-columns: 1.15fr 1fr;
+}
+.pingospot.nm-spot {
+  min-height: 410px;
+  justify-content: flex-start;
+  background:
+    radial-gradient(ellipse at 60% 85%, #0e7c8670, transparent 62%),
+    linear-gradient(160deg, #18393d, #111b1e 70%);
+  border-color: #2b5a5e;
+}
+.nm-spot .eyebrow {
+  color: #8fd3d8;
+}
+.nm-spot .spotcopy {
+  max-width: 72%;
+}
+.nm-spot p {
+  max-width: 34ch;
+  color: #c4d2d3;
+}
+.nm-spot .textlink {
+  color: #bfe7ea;
+}
+.nm-spot .pingoart {
+  top: 22px;
+  right: 22px;
+  bottom: auto;
+  width: 92px;
+  height: 92px;
+  transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.nm-spot:hover .pingoart {
+  transform: rotate(-8deg) translateY(-4px);
+}
+.nm-mini {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -34px;
+  height: 240px;
+  pointer-events: none;
+}
+.nm-mini-card {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  width: 136px;
+  height: 196px;
+  margin-left: -68px;
+  padding: 9px;
+  border-radius: 12px;
+  border: 1px solid color-mix(in srgb, var(--c) 55%, transparent);
+  background: linear-gradient(160deg, #173a3e, #101d20 60%);
+  box-shadow: 0 14px 30px #000a;
+  transform-origin: 50% 130%;
+  transform: translateX(calc((var(--i) - 2.5) * 44px)) rotate(calc((var(--i) - 2.5) * 6deg));
+  transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.nm-spot:hover .nm-mini-card,
+.nm-spot:focus-visible .nm-mini-card {
+  transform: translateX(calc((var(--i) - 2.5) * 48px)) translateY(-18px) rotate(calc((var(--i) - 2.5) * 8deg));
+}
+.nm-mini-card .nmc-top {
+  font-size: 7.5px;
+  gap: 5px;
+}
+.nm-mini-card .nmc-top b {
+  width: 15px;
+  height: 15px;
+  font-size: 7.5px;
+  border-radius: 4px;
+}
+.nm-mini-card .nmc-art {
+  margin: 7px 0 0;
+  border-radius: 7px;
+}
+.nm-mini-card .nmc-art img {
+  width: 80%;
+  margin-top: 6px;
+  border-radius: 8px;
+}
+.nm-mini-card .nmc-art-wide img {
+  width: 260%;
+  margin: 0;
+  border-radius: 0;
+}
+.nm-mini-card .nmc-diagram {
+  padding: 8px;
+  gap: 4px;
+}
+.nm-mini-card .nmc-metrics b {
+  font-size: 12px;
+}
+.nm-mini-card .nmc-metrics i {
+  height: 4px;
+}
+.nm-mini-card .nmc-metrics small {
+  font-size: 7px;
+  margin-top: 2px;
+}
+.nm-mini-card .nmc-stack span {
+  padding: 4px 6px;
+  font-size: 8px;
+  border-radius: 4px;
+}
+.nm-mini-card .nmc-stack span:nth-child(1) {
+  margin-right: 18px;
+}
+.nm-mini-card .nmc-stack span:nth-child(2) {
+  margin: 0 12px 0 6px;
+}
+.nm-mini-card .nmc-stack span:nth-child(3) {
+  margin: 0 6px 0 12px;
+}
+.nm-mini-card .nmc-stack span:nth-child(4) {
+  margin: 0 0 0 18px;
+}
+@media (max-width: 850px) {
+  .discover {
+    grid-template-columns: 1fr;
+  }
+  .pingospot.nm-spot {
+    min-height: 400px;
+  }
+}
+@media (max-width: 520px) {
+  .nm-spot .spotcopy {
+    max-width: 70%;
+  }
+  .nm-spot .pingoart {
+    width: 72px;
+    height: 72px;
+    top: 18px;
+    right: 16px;
+  }
+  .nm-mini-card {
+    width: 100px;
+    height: 146px;
+    margin-left: -50px;
+    transform: translateX(calc((var(--i) - 2.5) * 32px)) rotate(calc((var(--i) - 2.5) * 6deg));
+  }
+  .nm-spot:hover .nm-mini-card {
+    transform: translateX(calc((var(--i) - 2.5) * 34px)) translateY(-8px) rotate(calc((var(--i) - 2.5) * 7deg));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nm-mini-card,
+  .nm-spot .pingoart {
+    transition: none;
+  }
+}
